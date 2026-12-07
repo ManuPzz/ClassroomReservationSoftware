@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="Pagina-1">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-1" parent="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="KrO6LghXzvn54a8fZh8x-8" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="eMMDAeOp0lmpa_9rLEfB-0" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=1;strokeWidth=1.25;fontSize=11;fontColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="eMMDAeOp0lmpa_9rLEfB-4" value="Use">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="-69.5" y="-365.0000000000001" as="sourcePoint" />
+            <mxPoint x="152" y="-285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KrO6LghXzvn54a8fZh8x-9" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="eMMDAeOp0lmpa_9rLEfB-0" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=1;strokeWidth=1.25;fontSize=11;fontColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="eMMDAeOp0lmpa_9rLEfB-5" value="Use">
+          <mxGeometry relative="1" width="160" x="-0.5442" as="geometry">
+            <mxPoint x="-69.5" y="-365.0000000000001" as="sourcePoint" />
+            <mxPoint x="-291.0000000000002" y="-285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KrO6LghXzvn54a8fZh8x-10" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="eMMDAeOp0lmpa_9rLEfB-0" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=1;strokeWidth=1.25;fontSize=11;fontColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="eMMDAeOp0lmpa_9rLEfB-6" value="Use">
+          <mxGeometry relative="1" width="160" x="0.7538" as="geometry">
+            <mxPoint x="-69.5" y="-365.0000000000001" as="sourcePoint" />
+            <mxPoint x="-69.5" y="-285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KrO6LghXzvn54a8fZh8x-26" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="eMMDAeOp0lmpa_9rLEfB-0" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=1;strokeWidth=1.25;fontSize=11;fontColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="eMMDAeOp0lmpa_9rLEfB-1" value="1">
+          <mxGeometry relative="1" x="-0.4023" y="3" as="geometry">
+            <mxPoint x="-79.5" y="-811.0000000000001" as="sourcePoint" />
+            <mxPoint x="-79.5" y="-860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KrO6LghXzvn54a8fZh8x-27" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="eMMDAeOp0lmpa_9rLEfB-0" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=1;strokeWidth=1.25;fontSize=11;fontColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="eMMDAeOp0lmpa_9rLEfB-3" value="1">
+          <mxGeometry relative="1" x="-1" y="3" as="geometry">
+            <mxPoint x="-393" y="-786" as="sourcePoint" />
+            <mxPoint x="-292.5" y="-860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KrO6LghXzvn54a8fZh8x-28" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="eMMDAeOp0lmpa_9rLEfB-0" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=1;strokeWidth=1.25;fontSize=11;fontColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="eMMDAeOp0lmpa_9rLEfB-2" value="1">
+          <mxGeometry relative="1" x="-1" y="3" as="geometry">
+            <mxPoint x="25.5" y="-821" as="sourcePoint" />
+            <mxPoint x="125.5" y="-860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eMMDAeOp0lmpa_9rLEfB-0" parent="WIyWlLk6GJQsqaUBKTNV-1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;strokeWidth=1;fontSize=13;labelBackgroundColor=none;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;MainViewController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- classroomsManager: ClassroomsManager&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- reservationsManager: ReservationsManager&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- teachersManager: TeachersManager&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="318.5" x="-238.75" y="-700" as="geometry" />
+        </mxCell>
+        <mxCell id="eMMDAeOp0lmpa_9rLEfB-1" parent="WIyWlLk6GJQsqaUBKTNV-1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;/i&gt;&lt;b&gt;ReservationsManager&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ getReservationByTeacher(in teacherKey: String): Collection&amp;lt;Reservation&amp;gt;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ getReservationByClassroom(in classKey: int): Collection&amp;lt;Reservation&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ getCollection(): Collection&amp;lt;Reservation&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ teacherOverlap(in reservation: Reservation): boolean&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ classroomOverlap(in reservation: Reservation): boolean&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ overlap(in reservation: Reservation): boolean&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ addReservation(in r: Reservation)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+&amp;nbsp;deleteReservation(in r: Reservation)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ saveToStorage()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ loadFromStorage()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ makeBackup()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="220" width="420" x="-289.5" y="-1022.82" as="geometry" />
+        </mxCell>
+        <mxCell id="eMMDAeOp0lmpa_9rLEfB-2" parent="WIyWlLk6GJQsqaUBKTNV-1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;rotation=0;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;/i&gt;&lt;b&gt;ClassroomsManager&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ getClassroom(in key: int): Classroom&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ getCollection(): Collection&amp;lt;Classroom&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ filterByName(in name: String): Collection&amp;lt;Classroom&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ filterByID(in id: int): Collection&amp;lt;Classroom&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ filterByCapacity(in capacity: int): Collection&amp;lt;Classroom&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ findAvailableClassrooms(in date: LocalDate, in start: LocalTime, in end: LocalTime): Collection&amp;lt;Classroom&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ updateClassroom(in oldKey: int, in updatedClass: Classroom)&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ addClassroom(in c: Classroom)&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ deleteClassroom(in key: int)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ saveToStorage()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ loadFromStorage()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ makeBackup()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="231.31" width="595.32" x="204" y="-1020" as="geometry" />
+        </mxCell>
+        <mxCell id="eMMDAeOp0lmpa_9rLEfB-3" parent="WIyWlLk6GJQsqaUBKTNV-1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;&lt;/i&gt;&lt;b&gt;TeachersManager&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ getTeacher(in email: String): Teacher&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ getCollection(): Collection&amp;lt;Teacher&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ filterByName(in name: String): Collection&amp;lt;Teacher&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ filterByLastName(in lastName: String): Collection&amp;lt;Teacher&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ filterByEmail(in email: String): Collection&amp;lt;Teacher&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ updateTeacher(in oldKey: String, in updatedTeacher: Teacher)&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ addTeacher(in teacher: Teacher)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ deleteTeacher(in key: String)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ saveToStorage()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ loadFromStorage()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ makeBackup()&lt;/p&gt;" vertex="1">
+          <mxGeometry height="220" width="407.25" x="-770" y="-1008.69" as="geometry" />
+        </mxCell>
+        <mxCell id="eMMDAeOp0lmpa_9rLEfB-4" parent="WIyWlLk6GJQsqaUBKTNV-1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ClassroomsTabController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- reservationsManager: ReservationsManager&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- classroomsManager: ClassroomsManager&lt;/p&gt;" vertex="1">
+          <mxGeometry height="70" width="260" x="117" y="-420" as="geometry" />
+        </mxCell>
+        <mxCell id="eMMDAeOp0lmpa_9rLEfB-5" parent="WIyWlLk6GJQsqaUBKTNV-1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;TeachersTabController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- reservationsRemoveManager: ReservationsRemoveManager&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- teachersManager: TeachersManager&lt;/p&gt;" vertex="1">
+          <mxGeometry height="70" width="340" x="-616" y="-420" as="geometry" />
+        </mxCell>
+        <mxCell id="eMMDAeOp0lmpa_9rLEfB-6" parent="WIyWlLk6GJQsqaUBKTNV-1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ReservationsTabController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- classroomsViewManager: ClassroomsViewManager&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- teachersViewManager: TeachersViewManager&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- reservationManager: ReservationManager&lt;/p&gt;" vertex="1">
+          <mxGeometry height="90" width="370" x="-264.5" y="-440" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
