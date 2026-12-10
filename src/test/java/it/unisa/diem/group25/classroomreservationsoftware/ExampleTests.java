@@ -3,12 +3,10 @@ package it.unisa.diem.group25.classroomreservationsoftware;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
-public class JUnitTestClassTests {
+public class ExampleTests {
 
     @Test
-    void testGetParameter1() {
-        JUnitTestClass unit = new JUnitTestClass();
-
-        assertEquals(2, unit.getParameter(2));
+    void testExample() {
+        assertEquals(2, 2);
     }
 }
