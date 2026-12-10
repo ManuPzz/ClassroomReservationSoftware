@@ -1,6 +1,6 @@
 package it.unisa.diem.group25.classroomreservationsoftware.ui;
 
-import it.unisa.diem.group25.classroomreservationsoftware.entities.Teacher;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
 import it.unisa.diem.group25.classroomreservationsoftware.management.ServiceManager;
 
 /**
