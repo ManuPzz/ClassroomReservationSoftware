@@ -8,7 +8,7 @@
  * relative alla fascia oraria impegnata e all'eventuale ricorrenza
  * settimanale di quest'ultima. Se una prenotazione e ricorrente, i suoi
  * effetti si ripetono per ogni giorno settimanale uguale a quello della
- * data specificata, fino ad un certa data passato come paramatro.
+ * data specificata, fino ad un certa data passata come paramatro.
  * 
  * @author Alessandro Scarano
  */
