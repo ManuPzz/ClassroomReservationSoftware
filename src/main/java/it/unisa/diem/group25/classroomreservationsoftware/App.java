@@ -2,31 +2,39 @@
  * @file App.java
  * @brief Contiene la classe principale dell'applicazione.
  *
- * File delle classe principale che dipende dai manager degli
- * archivi e dal controller delle finestra principale.
+ * App è la classe principale dell'applicazione e si occupa
+ * di lanciare l'applicazione e di incapsulare i principali
+ * servii di gestione.
  *
  * @author Alessandro Scarano
  */
 
 package it.unisa.diem.group25.classroomreservationsoftware;
 
-import java.io.IOException;
-
+import it.unisa.diem.group25.classroomreservationsoftware.archive.BackupManager;
+import it.unisa.diem.group25.classroomreservationsoftware.managment.ServiceManager;
+import it.unisa.diem.group25.classroomreservationsoftware.ui.MainController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import java.io.IOException;
 
-/**
- * Mainclass dell'applicazione. Instanzia i manager per gli archivi necessari
- * all'applicazione, oltre ad instaniare il controller della finestra pricipale
- * passandogli i manager degli archivi come parametri di input.
- */
 public class App extends Application {
-
     private static Scene scene;
+    private ServiceManager serviceManager;
+    private BackupManager backupManager;
+    private MainController mainController;
 
+    /**
+     * @brief Viene lanciata all'avvio dell'applicazione.
+     * 
+     * Questa funzione è ereditata dalla superclasse [Application](https://openjfx.io/javadoc/27/javafx.graphics/javafx/application/Application.html)
+     * e viene lanciata automaticamente all'avvio dell'applicativo.
+     * 
+     * @param stage [Stage](https://openjfx.io/javadoc/27/javafx.graphics/javafx/stage/Stage.html) delle finestra principale da mostrare.
+     */
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("primary"), 640, 480);
@@ -34,7 +42,18 @@ public class App extends Application {
         stage.show();
     }
 
-    static void setRoot(String fxml) throws IOException {
+    /**
+     * @brief Arresta l'applicazione.
+     * 
+     * Tale funzione ha il semplice scopo di arrestare
+     * il processo dell'applicazione JavaFX.
+     * 
+     * @pre L'applicazione è in esecuzione.
+     */
+    public void stop() {
+    }
+
+    static public void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }
 
@@ -43,25 +62,33 @@ public class App extends Application {
         return fxmlLoader.load();
     }
 
-    public static void main(String[] args) {
-        launch();
+    /**
+     * @brief Inizializza i servizi di gestione dei dati e delle interfacce
+     * 
+     * Tale ha lo scopo di instanziare gli oggetti necessari alle
+     * funzionalità di base dell'applicazione come i gestori degli archivi
+     * e i controller delle interfacce.
+     * 
+     * @pre Gli attributi serviceManager, backupManager e mainController non sono inizializzati.
+     * @post Gli attributi serviceManager, backupManager e mainController sono instanziati e pronti all'uso.
+     */
+    private void initStorage() {
     }
 
     /**
-     * @brief Funzione di test
+     * @brief Controlla l'integrità dei file di backup.
      * 
-     * Tale funzione è stata designata al solo scopo di
-     * testare le funzionalità di doxygen e non svolge nessun
-     * compito chiave.
+     * Tale funzione ha lo scopo di controllare l'integrità dei
+     * file di backup e se questi dovessero dimostrarsi corrotti
+     * ne crea una nuova copia dalla situazione attuale.
      * 
-     * @pre Non è richiesta nessuna precondizione.
-     * @post Non altera nessun parametro.
-     * 
-     * @param p Valore intero che sarà poi restituito.
-     * 
-     * @return Valore passato come parametro.
+     * @pre I file di backup esistono.
+     * @post I file di backup sono aggiornati ed integri.
      */
-    public int testFunction(int p) {
-        return p;
+    private void verifyAndRestoreBackup() {
+    }
+
+    public static void main(String[] args) {
+        launch();
     }
 }
