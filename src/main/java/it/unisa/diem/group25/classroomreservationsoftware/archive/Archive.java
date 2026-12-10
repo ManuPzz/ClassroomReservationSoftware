@@ -8,7 +8,7 @@
  * @author gpardini2
  *
  */
-package archive;
+package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
 /**
  * @brief Contratto comune degli archivi di docenti, aule e prenotazioni.

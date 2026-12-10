@@ -7,11 +7,11 @@
  * @author gpardini2
  *
  */
-package archive;
+package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
 import java.nio.file.Path;
 
-import model.Teacher;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
 
 /**
  * @brief Gestore di file testuali per l'entita' Teacher.

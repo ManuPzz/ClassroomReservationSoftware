@@ -8,7 +8,7 @@
  * @author gpardini2
  *
  */
-package archive;
+package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
 /**
  * @brief Eccezione generica per gli errori di persistenza.

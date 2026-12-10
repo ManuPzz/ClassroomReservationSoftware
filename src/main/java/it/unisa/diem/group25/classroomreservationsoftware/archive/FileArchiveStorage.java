@@ -8,13 +8,12 @@
  * @author gpardini2
  *
  */
-package archive;
-
+package it.unisa.diem.group25.classroomreservationsoftware.archive;
 import java.util.Collection;
 
-import model.Classroom;
-import model.Reservation;
-import model.Teacher;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Reservation;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
 
 /**
  * @brief Storage su file per docenti, aule e prenotazioni.

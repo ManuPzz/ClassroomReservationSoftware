@@ -8,11 +8,11 @@
  * @author gpardini2
  *
  */
-package archive;
+package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
 import java.util.Map;
 
-import model.Classroom;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;
 
 /**
  * @brief Archivio delle aule, indicizzate per codice identificativo.
