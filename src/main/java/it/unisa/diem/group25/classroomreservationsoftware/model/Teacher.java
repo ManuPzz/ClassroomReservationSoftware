@@ -74,7 +74,12 @@ public class Teacher implements Comparable<Teacher> {
      */
     @Override
     public boolean equals(Object object) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (object == null)
+            return false;
+        if (!(object instanceof Teacher))
+            return false;
+        Teacher r = (Teacher)object;
+        return this.mailAddr.equals(r.getMailAddr());
     }
 
     /**
@@ -96,6 +101,13 @@ public class Teacher implements Comparable<Teacher> {
      */
     @Override
     public int compareTo(Teacher teacher) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int compare = this.lastName.compareTo(teacher.getLastName());
+        if (compare == 0) {
+            compare = this.name.compareTo(teacher.getName());
+            if (compare == 0)
+                return this.mailAddr.compareTo(teacher.getMailAddr());
+            return compare;
+        }
+        return compare;
     }
 }

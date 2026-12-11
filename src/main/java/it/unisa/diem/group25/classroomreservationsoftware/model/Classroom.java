@@ -98,7 +98,12 @@ public class Classroom implements Comparable<Classroom> {
      */
     @Override
     public boolean equals(Object object) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (object == null)
+            return false;
+        if (!(object instanceof Classroom))
+            return false;
+        Classroom c = (Classroom)object;
+        return this.id == c.getId();
     }
 
     /**
@@ -119,6 +124,10 @@ public class Classroom implements Comparable<Classroom> {
      */
     @Override
     public int compareTo(Classroom classroom) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int compare = this.name.compareTo(classroom.getName());
+        if (compare == 0) {
+            return this.id - classroom.getId();
+        }
+        return compare;
     }
 }

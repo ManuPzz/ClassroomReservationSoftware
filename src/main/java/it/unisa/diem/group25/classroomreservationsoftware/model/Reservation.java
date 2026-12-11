@@ -206,7 +206,12 @@ public class Reservation implements Comparable<Reservation> {
      */
     @Override
     public boolean equals(Object object) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (object == null)
+            return false;
+        if (!(object instanceof Reservation))
+            return false;
+        Reservation r = (Reservation)object;
+        return this.id == r.getId();
     }
 
     /**
@@ -227,6 +232,9 @@ public class Reservation implements Comparable<Reservation> {
      */
     @Override
     public int compareTo(Reservation reservation) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        int compare = this.reservationDate.compareTo(reservation.getReservationDate());
+        if (compare == 0)
+            return this.id - reservation.getId();
+        return compare;
     }
 }
