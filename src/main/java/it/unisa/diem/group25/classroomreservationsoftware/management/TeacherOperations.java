@@ -12,6 +12,8 @@
 
 package it.unisa.diem.group25.classroomreservationsoftware.management;
 
+import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
+
 import java.util.List;
 
 public interface TeacherOperations {

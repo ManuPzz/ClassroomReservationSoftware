@@ -17,6 +17,13 @@
 
 package it.unisa.diem.group25.classroomreservationsoftware.management;
 
+import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Reservation;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ReservationsArchive;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ClassroomsArchive;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.TeachersArchive;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -38,16 +45,19 @@ public class ReservationsArchiveManager implements ReservationOperations {
      * @param[in] teachersArchive Archivio dei docenti (sola lettura).
      */
     public ReservationsArchiveManager(ReservationsArchive archive, ClassroomsArchive classroomsArchive, TeachersArchive teachersArchive) {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     /** {@inheritDoc} */
     @Override
     public List<Reservation> getReservations() {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     /** {@inheritDoc} */
     @Override
     public List<Reservation> findReservations(Classroom classroom, Teacher teacher) {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     /** {@inheritDoc} */
@@ -68,5 +78,6 @@ public class ReservationsArchiveManager implements ReservationOperations {
     /** {@inheritDoc} */
     @Override
     public List<Classroom> getFreeClassrooms(LocalDate date, LocalTime start, LocalTime end) throws InvalidDataException{
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 }

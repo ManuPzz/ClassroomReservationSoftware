@@ -10,6 +10,9 @@
 
 package it.unisa.diem.group25.classroomreservationsoftware.management;
 
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ClassroomsArchive;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;
+
 import java.util.List;
 
 public class ClassroomsArchiveManager implements ClassroomOperations {
@@ -27,16 +30,19 @@ public class ClassroomsArchiveManager implements ClassroomOperations {
      * @param[in] resOps Operazioni sulle prenotazioni, usate per contare e rimuovere le prenotazioni di un'aula.
      */
     public ClassroomsArchiveManager(ClassroomsArchive archive, ReservationOperations resOps) {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     /** {@inheritDoc} */
     @Override
     public List<Classroom> getClassrooms() {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     /** {@inheritDoc} */
     @Override
     public List<Classroom> findClassrooms(String criterion, String value) throws InvalidDataException {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 
     /** {@inheritDoc} */
@@ -57,5 +63,6 @@ public class ClassroomsArchiveManager implements ClassroomOperations {
     /** {@inheritDoc} */
     @Override
     public int countReservationsOf(Classroom c) {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 }

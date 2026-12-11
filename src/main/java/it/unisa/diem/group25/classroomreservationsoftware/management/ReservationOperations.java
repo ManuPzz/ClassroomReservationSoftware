@@ -11,6 +11,10 @@
 
 package it.unisa.diem.group25.classroomreservationsoftware.management;
 
+import it.unisa.diem.group25.classroomreservationsoftware.model.Reservation;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
