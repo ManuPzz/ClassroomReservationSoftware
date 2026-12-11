@@ -27,6 +27,9 @@ public class Teacher {
      * @param mailAddr Indirizzo email del docente (fa da identificativo).
      */
     public Teacher(String name, String lastName, String mailAddr) {
+        this.name = name;
+        this.lastName = lastName;
+        this.mailAddr = mailAddr;
     }
 
     /**
@@ -35,7 +38,7 @@ public class Teacher {
      * @return Nome del docente.
      */
     public String getName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.name;
     }
 
     /**
@@ -44,7 +47,7 @@ public class Teacher {
      * @return Cognome del docente.
      */
     public String getLastName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.lastName;
     }
 
     /**
@@ -53,6 +56,6 @@ public class Teacher {
      * @return Indirizzo email del docente.
      */
     public String getMailAddr() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.mailAddr;
     }
 }

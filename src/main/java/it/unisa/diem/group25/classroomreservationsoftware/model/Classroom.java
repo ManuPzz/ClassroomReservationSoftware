@@ -32,6 +32,11 @@ public class Classroom {
      * @param capacity Nomero di posti disponibili nell'aula.
      */
     public Classroom(int id, String name, String building, int floor, int capacity) {
+        this.id = id;
+        this.name = name;
+        this.building = building;
+        this.floor = floor;
+        this.capacity = capacity;
     }
 
     /**
@@ -40,7 +45,7 @@ public class Classroom {
      * @return ID dell'aula.
      */
     public int getId() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.id;
     }
 
     /**
@@ -49,7 +54,7 @@ public class Classroom {
      * @return Nome dell'aula.
      */
     public String getName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.name;
     }
 
     /**
@@ -58,7 +63,7 @@ public class Classroom {
      * @return Nome dell'edificio dell'aula.
      */
     public String getBuilding() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.building;
     }
 
     /**
@@ -67,7 +72,7 @@ public class Classroom {
      * @return Piano nell'edificio dell'aula instanziata.
      */
     public int getFloor() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.floor;
     }
 
     /**
@@ -76,6 +81,6 @@ public class Classroom {
      * @return Numero di posti disponibili nell'aula.
      */
     public int getCapacity() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.capacity;
     }
 }

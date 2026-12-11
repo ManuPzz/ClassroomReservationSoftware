@@ -53,6 +53,17 @@ public class Reservation {
                        String activityName, String activityType, LocalDate reservationDate,
                        LocalTime startTime, LocalTime endTime, boolean weekRecurrence,
                        LocalDate weekRecurrenceEndDate) {
+        this.id = id;
+        this.groupId = groupId;
+        this.classroomID = classroomID;
+        this.teacherMailAddr = teacherMailAddr;
+        this.activityName = activityName;
+        this.activityType = activityType;
+        this.reservationDate = reservationDate;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.weekRecurrence = weekRecurrence;
+        this.weekRecurrenceEndDate = weekRecurrenceEndDate;
     }
 
     /**
@@ -74,6 +85,10 @@ public class Reservation {
     public Reservation(int id, int groupId, int classroomID, String teacherMailAddr,
                        String activityName, String activityType, LocalDate reservationDate,
                        LocalTime startTime, LocalTime endTime) {
+        this(id, groupId, classroomID, teacherMailAddr, 
+            activityName, activityType, reservationDate,
+            startTime, endTime, false, null
+        );
     }
     
     /**
@@ -82,7 +97,7 @@ public class Reservation {
      * @return ID delle prenotazione.
      */
     public int getId() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.id;
     }
 
     /**
@@ -91,7 +106,7 @@ public class Reservation {
      * @return ID del gruppo delle prenotazione.
      */
     public int getGroupId() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.groupId;
     }
 
     /**
@@ -100,7 +115,7 @@ public class Reservation {
      * @return ID delle classe occupata.
      */
     public int getClassroomID() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.classroomID;
     }
 
     /**
@@ -109,7 +124,7 @@ public class Reservation {
      * @return Indirizzo email del docente impegnato.
      */
     public String getTeacherMailAddr() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.teacherMailAddr;
     }
 
     /**
@@ -118,7 +133,7 @@ public class Reservation {
      * @return Nome dell'attività da svolgere.
      */
     public String getActivityName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.activityName;
     }
 
     /**
@@ -127,7 +142,7 @@ public class Reservation {
      * @return Tipo dell'attività svolta.
      */
     public String getActivityType() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.activityType;
     }
 
     /**
@@ -136,7 +151,7 @@ public class Reservation {
      * @return Data della prenotazione.
      */
     public LocalDate getReservationDate() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.reservationDate;
     }
 
     /**
@@ -145,7 +160,7 @@ public class Reservation {
      * @return Ora di inizio della prenotazione.
      */
     public LocalTime getStartTime() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.startTime;
     }
 
     /**
@@ -154,7 +169,7 @@ public class Reservation {
      * @return Ora di fine della prenotazione.
      */
     public LocalTime getEndTime() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.endTime;
     }
 
     /**
@@ -163,7 +178,7 @@ public class Reservation {
      * @return Valore booleano delle condizione: "La prenotazione è ricorrente".
      */
     public boolean isWeekRecurrence() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.weekRecurrence;
     }
 
     /**
@@ -174,6 +189,6 @@ public class Reservation {
      * @return Data di fine della ricorrenza settimanale.
      */
     public LocalDate getWeekRecurrenceEndDate() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.weekRecurrenceEndDate;
     }
 }
