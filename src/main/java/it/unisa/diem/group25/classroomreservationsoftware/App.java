@@ -12,7 +12,7 @@
 package it.unisa.diem.group25.classroomreservationsoftware;
 
 import it.unisa.diem.group25.classroomreservationsoftware.archive.BackupManager;
-import it.unisa.diem.group25.classroomreservationsoftware.managment.ServiceManager;
+import it.unisa.diem.group25.classroomreservationsoftware.management.ServiceManager;
 import it.unisa.diem.group25.classroomreservationsoftware.ui.MainController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
