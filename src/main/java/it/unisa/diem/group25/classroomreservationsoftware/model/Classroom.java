@@ -12,7 +12,7 @@
 
 package it.unisa.diem.group25.classroomreservationsoftware.model;
 
-public class Classroom {
+public class Classroom implements Comparable<Classroom> {
     private int id;
     private String name;
     private String building;
@@ -82,5 +82,43 @@ public class Classroom {
      */
     public int getCapacity() {
         return this.capacity;
+    }
+
+    /**
+     * @brief Restituisce true se due classi sono uguali.
+     * 
+     * Funzione ereditata dalla classe Object. Come criterio di
+     * uguaglianza, due classi si assumono uguali se hanno lo stesso ID.
+     * 
+     * @see java.lang.Object#equals(java.lang.Object)
+     * 
+     * @param object Oggetto della classe Classroom da confrontare.
+     * 
+     * @return True se l'oggetto passato come parametro è uguale all'oggetto corrente.
+     */
+    @Override
+    public boolean equals(Object object) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    /**
+     * @brief Permette di confrontare due oggetti di tipo Classroom.
+     * 
+     * Funzione implementata dall'interfaccia Comparable. Questa funzione
+     * restituisce un valore intero positivo se l'oggetto passato come
+     * parametro è inferiore secondo la relazione d'ordine precisata,
+     * restituisce un valore intero nullo se è uguale ed un valore negativo
+     * se è superiore. La relazione d'ordine segue un ordine lessicografico
+     * sul nome della classe.
+     * 
+     * @see java.lang.Comparable#compareTo(java.lang.Object)
+     * 
+     * @param classroom Oggetto della classe Classroom da comparare.
+     * 
+     * @return Valore intero risultante dal confronto tra l'oggetto corrente e quello parametrizzato.
+     */
+    @Override
+    public int compareTo(Classroom classroom) {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 }

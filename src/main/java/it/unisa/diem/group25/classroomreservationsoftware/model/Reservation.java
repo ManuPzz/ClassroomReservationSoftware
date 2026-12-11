@@ -18,7 +18,7 @@ package it.unisa.diem.group25.classroomreservationsoftware.model;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class Reservation {
+public class Reservation implements Comparable<Reservation> {
     private int id;
     private int groupId;
     private int classroomID;
@@ -190,5 +190,43 @@ public class Reservation {
      */
     public LocalDate getWeekRecurrenceEndDate() {
         return this.weekRecurrenceEndDate;
+    }
+    
+    /**
+     * @brief Restituisce true se due prenotazioni sono uguali.
+     * 
+     * Funzione ereditata dalla classe Object. Come criterio di
+     * uguaglianza, due prenotazioni si assumono uguali se hanno lo stesso ID.
+     * 
+     * @see java.lang.Object#equals(java.lang.Object)
+     * 
+     * @param object Oggetto della classe Reservation da confrontare.
+     * 
+     * @return True se l'oggetto passato come parametro è uguale all'oggetto corrente.
+     */
+    @Override
+    public boolean equals(Object object) {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    /**
+     * @brief Permette di confrontare due oggetti di tipo Reservation.
+     * 
+     * Funzione implementata dall'interfaccia Comparable. Questa funzione
+     * restituisce un valore intero positivo se l'oggetto passato come
+     * parametro è inferiore secondo la relazione d'ordine precisata,
+     * restituisce un valore intero nullo se è uguale ed un valore negativo
+     * se è superiore. La relazione d'ordine da priorità alle prenotazioni
+     * con una data precedente.
+     * 
+     * @see java.lang.Comparable#compareTo(java.lang.Object)
+     * 
+     * @param reservation Prenotazione da comparare.
+     * 
+     * @return Valore intero risultante dal confronto tra l'oggetto corrente e quello parametrizzato.
+     */
+    @Override
+    public int compareTo(Reservation reservation) {
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 }
