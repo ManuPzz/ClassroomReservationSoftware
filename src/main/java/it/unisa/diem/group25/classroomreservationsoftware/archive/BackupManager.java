@@ -9,7 +9,7 @@
  * @author gpardini2
  *
  */
-package archive;
+package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
 import java.nio.file.Path;
 

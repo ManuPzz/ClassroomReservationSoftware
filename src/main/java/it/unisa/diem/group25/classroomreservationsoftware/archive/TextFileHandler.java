@@ -8,10 +8,17 @@
  * @author gpardini2
  *
  */
-package archive;
+package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Objects;
 
 /**
  * @brief Classe base dei gestori di file testuali.
@@ -20,7 +27,7 @@ import java.util.Collection;
  */
 public abstract class TextFileHandler<T> implements FileHandler<T> {
 
-    private Path path;
+    private final Path path;
 
     /**
      * @brief Costruisce il gestore per il file indicato.
@@ -31,6 +38,7 @@ public abstract class TextFileHandler<T> implements FileHandler<T> {
      *
      */
     protected TextFileHandler(Path path) {
+        this.path = Objects.requireNonNull(path, "path non può essere null");
     }
 
     /**
@@ -43,7 +51,21 @@ public abstract class TextFileHandler<T> implements FileHandler<T> {
      */
     @Override
     public Collection<T> read() throws ArchiveException {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        Collection<T> items = new ArrayList<>();
+        String line;
+
+        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)){
+            while((line = reader.readLine() ) != null){
+                try{
+                    items.add(parse(line));
+                } catch(IllegalArgumentException e){
+                        throw new CorruptedArchiveException("Archivio corrotto!", e);
+                    }
+            }
+        throw new ArchiveReadException("Errore di lettura", e); 
+        }
+    
+        return items;
     }
 
     /**
@@ -53,12 +75,20 @@ public abstract class TextFileHandler<T> implements FileHandler<T> {
      *
      * @param[in] items entita' da scrivere.
      *
-     * @throws ArchiveException se la scrittura non va a buon fine.
+     * @throws ArchiveWriteException se la scrittura non va a buon fine.
      *
      */
     @Override
-    public void write(Collection<T> items) throws ArchiveException {
-        throw new UnsupportedOperationException("Non ancora implementato");
+    public void write(Collection<T> items) throws ArchiveWriteException {
+        
+        try(BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)){
+            for (T item : items) {
+                writer.write(format(item));
+                writer.newLine();
+            }
+        } catch(IOException e){
+            throw new ArchiveWriteException("Errore di scrittura", e);
+        }
     }
 
     /**

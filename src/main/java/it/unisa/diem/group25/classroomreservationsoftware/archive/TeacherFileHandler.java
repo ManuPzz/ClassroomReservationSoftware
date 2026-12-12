@@ -7,11 +7,11 @@
  * @author gpardini2
  *
  */
-package archive;
+package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
 import java.nio.file.Path;
 
-import model.Teacher;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
 
 /**
  * @brief Gestore di file testuali per l'entita' Teacher.
@@ -42,7 +42,16 @@ public class TeacherFileHandler extends TextFileHandler<Teacher> {
      */
     @Override
     protected Teacher parse(String line) {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        String[] item = line.split(";",-1);
+        if(item.length != 3){
+            throw new IllegalArgumentException("Attese 3 colonne trovate " + item.length); // Se la riga non ha 3 colonne il file è malformato
+        }       
+
+        String name = item[0].trim();
+        String lastName = item[1].trim();
+        String mailAddr = item[2].trim();
+
+        return new Teacher(name, lastName, mailAddr);
     }
 
     /**
@@ -55,6 +64,6 @@ public class TeacherFileHandler extends TextFileHandler<Teacher> {
      */
     @Override
     protected String format(Teacher item) {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        return String.join(";", item.getName(), item.getLastName(), item.getMailAddr()); //Usa i metodi getter e unisce i dati con formato xx;yy;zz
     }
 }

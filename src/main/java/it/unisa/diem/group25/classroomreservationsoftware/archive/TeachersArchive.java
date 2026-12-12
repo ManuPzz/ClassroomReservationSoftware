@@ -8,11 +8,11 @@
  * @author gpardini2
  *
  */
-package archive;
+package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
 import java.util.Map;
 
-import model.Teacher;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
 
 /**
  * @brief Archivio dei docenti, indicizzati per e-mail istituzionale.
