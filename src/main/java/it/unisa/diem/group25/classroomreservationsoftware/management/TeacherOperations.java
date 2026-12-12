@@ -12,6 +12,7 @@
 
 package it.unisa.diem.group25.classroomreservationsoftware.management;
 
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ArchiveException;
 import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
 
 import java.util.List;
@@ -29,17 +30,20 @@ public interface TeacherOperations {
 
     /**
      * @brief Cerca i docenti che soddisfano un criterio.
+     * 
+     * I criteri ammessi sono:
+     * "LastName": il cognome del docente contiene il valore (senza distinzione tra maiuscole e minuscole);
+     * "Email": l'e-mail del docente contiene il valore (senza distinzione tra maiuscole e minuscole).
+     * Se value è vuoto vengono restituiti tutti i docenti. Un criterio diverso da quelli ammessi produce una lista vuota.
      *
-     * @pre criterion è il criterio usato per il filtro (nome o mail); value non è null né vuoto.
+     * @pre criterion è il criterio usato per il filtro ("LastName" o "Email"); criterion e value non sono null.
      * @post La lista contiene solo i docenti corrispondenti, ordinati per cognome e nome.
      *
      * @param[in] criterion Campo su cui filtrare.
      * @param[in] value Testo da cercare.
      * @return Lista dei docenti trovati (vuota se nessuno corrisponde).
-     *
-     * @throws InvalidDataException se il criterio non è riconosciuto o il valore è vuoto.
      */
-    List<Teacher> findTeachers(String criterion, String value) throws InvalidDataException;
+    List<Teacher> findTeachers(String criterion, String value);
 
     /**
      * @brief Registra un nuovo docente.
@@ -50,27 +54,24 @@ public interface TeacherOperations {
      * @param[in] t Docente da inserire.
      *
      * @throws DuplicateKeyException se esiste già un docente con la stessa e-mail.
-     * @throws InvalidDataException se i dati del docente non sono validi.
+     * @throws ArchiveException se il salvataggio su file fallisce.
      */
-    void addTeacher(Teacher t) throws DuplicateKeyException, InvalidDataException;
+    void addTeacher(Teacher t) throws DuplicateKeyException, ArchiveException;
 
     /**
      * @brief Modifica i dati di un docente.
      *
-     * L'e-mail può essere cambiata; in tal caso le prenotazioni del docente
-     * continuano a riferirsi a lui con la nuova e-mail.
+     * L'e-mail non può essere modificata.
      *
-     * @pre Esiste un docente con e-mail oldEmail; updated contiene dati validi.
+     * @pre updated non è null; esiste un docente con la stessa email di "updated".
      * @post Il docente è sostituito da updated e l'archivio è salvato su file.
      *
-     * @param[in] oldEmail E-mail con cui il docente è attualmente registrato.
      * @param[in] updated Nuovi dati del docente.
      *
-     * @throws EntityNotFoundException se non esiste un docente con e-mail oldEmail.
-     * @throws DuplicateKeyException se la nuova e-mail è già usata da un altro docente.
-     * @throws InvalidDataException se i nuovi dati non sono validi.
+     * @throws EntityNotFoundException se non esiste un docente con la stessa e-mail di updated.
+     * @throws ArchiveException se il salvataggio su file fallisce.
      */
-    void updateTeacher(String oldEmail, Teacher updated) throws DuplicateKeyException, EntityNotFoundException, InvalidDataException;
+    void updateTeacher(Teacher updated) throws EntityNotFoundException, ArchiveException;
 
     /**
      * @brief Elimina un docente e tutte le sue prenotazioni.
@@ -81,8 +82,9 @@ public interface TeacherOperations {
      * @param[in] email E-mail del docente da eliminare.
      *
      * @throws EntityNotFoundException se non esiste un docente con quella e-mail.
+     * @throws ArchiveException se il salvataggio su file fallisce. In questo caso il docente viene reinserito, ma le prenotazioni già eliminate non vengono ripristinate.
      */
-    void deleteTeacher(String email) throws EntityNotFoundException;
+    void deleteTeacher(String email) throws EntityNotFoundException, ArchiveException;
 
     /**
      * @brief Conta le prenotazioni (occorrenze comprese) associate a un docente.
