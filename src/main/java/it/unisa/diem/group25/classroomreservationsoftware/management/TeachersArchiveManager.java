@@ -52,7 +52,7 @@ public class TeachersArchiveManager implements TeacherOperations {
 
     /** {@inheritDoc} */
     @Override
-    public void updateTeacher(String oldEmail, Teacher updated) throws DuplicateKeyException, EntityNotFoundException, InvalidDataException {
+    public void updateTeacher(Teacher updated) throws DuplicateKeyException, EntityNotFoundException, InvalidDataException {
     }
 
     /** {@inheritDoc} */
