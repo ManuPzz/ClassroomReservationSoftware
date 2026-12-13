@@ -1,6 +1,7 @@
 package it.unisa.diem.group25.classroomreservationsoftware;
 
 import java.io.IOException;
+
 import javafx.fxml.FXML;
 
 public class PrimaryController {

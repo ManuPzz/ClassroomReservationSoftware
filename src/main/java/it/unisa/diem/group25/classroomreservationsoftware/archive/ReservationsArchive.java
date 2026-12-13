@@ -12,7 +12,7 @@ package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
 import java.util.Set;
 
-import model.Reservation;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Reservation;
 
 /**
  * @brief Archivio delle prenotazioni.

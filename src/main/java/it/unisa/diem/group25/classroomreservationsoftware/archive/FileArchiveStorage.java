@@ -9,7 +9,6 @@
  *
  */
 package it.unisa.diem.group25.classroomreservationsoftware.archive;
-
 import java.util.Collection;
 
 import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;

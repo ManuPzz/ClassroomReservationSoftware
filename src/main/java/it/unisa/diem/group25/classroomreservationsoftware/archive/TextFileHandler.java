@@ -38,7 +38,7 @@ public abstract class TextFileHandler<T> implements FileHandler<T> {
      *
      */
     protected TextFileHandler(Path path) {
-        this.path = Objects.requireNonNull(path, "path non può essere null");
+        this.path = Objects.requireNonNull(path, "path non puÃ² essere null");
     }
 
     /**
@@ -54,20 +54,20 @@ public abstract class TextFileHandler<T> implements FileHandler<T> {
         Collection<T> items = new ArrayList<>();
         String line;
 
-        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)){
-            while((line = reader.readLine() ) != null){
-                try{
+        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+            while ((line = reader.readLine()) != null) {
+                try {
                     items.add(parse(line));
-                } catch(IllegalArgumentException e){
-                        throw new CorruptedArchiveException("Archivio corrotto!", e);
-                    }
+                } catch (IllegalArgumentException e) {
+                    throw new CorruptedArchiveException("Archivio corrotto!", e);
+                }
             }
-        throw new ArchiveReadException("Errore di lettura", e); 
+        } catch (IOException e) {
+            throw new ArchiveReadException("Errore di lettura", e);
         }
-    
+
         return items;
     }
-
     /**
      * @brief Scrive le entita' sul file, una per riga.
      *
