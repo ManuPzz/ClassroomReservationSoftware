@@ -68,7 +68,7 @@ public interface ClassroomOperations {
      * @throws DuplicateKeyException se il nuovo codice è già usato da un'altra aula.
      * @throws InvalidDataException se i nuovi dati non sono validi.
      */
-    void updateClassroom(int oldId, Classroom updated) throws DuplicateKeyException, EntityNotFoundException, InvalidDataException;
+    void updateClassroom(Classroom updated) throws DuplicateKeyException, EntityNotFoundException, InvalidDataException;
 
     /**
      * @brief Elimina un'aula e tutte le prenotazioni che la riguardano.

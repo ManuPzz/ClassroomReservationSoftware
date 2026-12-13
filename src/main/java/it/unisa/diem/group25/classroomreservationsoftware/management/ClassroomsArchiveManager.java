@@ -52,7 +52,7 @@ public class ClassroomsArchiveManager implements ClassroomOperations {
 
     /** {@inheritDoc} */
     @Override
-    public void updateClassroom(int oldId, Classroom updated) throws DuplicateKeyException, EntityNotFoundException, InvalidDataException {
+    public void updateClassroom(Classroom updated) throws DuplicateKeyException, EntityNotFoundException, InvalidDataException {
     }
 
     /** {@inheritDoc} */

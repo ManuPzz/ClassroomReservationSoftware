@@ -234,7 +234,9 @@ public class Reservation implements Comparable<Reservation> {
     public int compareTo(Reservation reservation) {
         int compare = this.reservationDate.compareTo(reservation.getReservationDate());
         if (compare == 0)
-            return this.id - reservation.getId();
+            compare = this.startTime.compareTo(reservation.getStartTime());
+            if (compare == 0)
+                return this.id - reservation.getId();
         return compare;
     }
 }

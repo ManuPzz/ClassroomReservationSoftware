@@ -70,7 +70,7 @@ public interface TeacherOperations {
      * @throws DuplicateKeyException se la nuova e-mail è già usata da un altro docente.
      * @throws InvalidDataException se i nuovi dati non sono validi.
      */
-    void updateTeacher(String oldEmail, Teacher updated) throws DuplicateKeyException, EntityNotFoundException, InvalidDataException;
+    void updateTeacher(Teacher updated) throws DuplicateKeyException, EntityNotFoundException, InvalidDataException;
 
     /**
      * @brief Elimina un docente e tutte le sue prenotazioni.
