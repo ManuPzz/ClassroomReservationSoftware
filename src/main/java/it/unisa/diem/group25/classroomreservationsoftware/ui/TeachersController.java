@@ -1,5 +1,6 @@
 package it.unisa.diem.group25.classroomreservationsoftware.ui;
 
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ArchiveException;
 import it.unisa.diem.group25.classroomreservationsoftware.management.InvalidDataException;
 import it.unisa.diem.group25.classroomreservationsoftware.management.ManagementException;
 import it.unisa.diem.group25.classroomreservationsoftware.management.ServiceManager;
@@ -94,7 +95,9 @@ public class TeachersController implements TabController {
                 refresh();
             } catch (ManagementException e) {
                 DialogHelper.showError("Errore di inserimento", e.getMessage());
-            } 
+            } catch (ArchiveException e ) {
+                DialogHelper.showError("Errore di salvataggio su file!", e.getMessage());
+            }
         }
     }
 
@@ -121,9 +124,11 @@ public class TeachersController implements TabController {
                 serviceManager.getTeacherOperations().updateTeacher(updateTeacher);
                 DialogHelper.showInfo("Successo", "Docente modificato correttamente!");
                 refresh();
-            } catch (ManagementException e){
+            } catch (ManagementException e) {
                 DialogHelper.showError("Errore modifica", e.getMessage());
-            } 
+            } catch (ArchiveException e ) {
+                DialogHelper.showError("Errore di salvataggio su file!", e.getMessage());
+            }   
         }
     }
 
@@ -167,6 +172,8 @@ public class TeachersController implements TabController {
             refresh();
         } catch (ManagementException e) {
             DialogHelper.showError("Errore di eliminazione", e.getMessage());
+        } catch (ArchiveException e ){
+            DialogHelper.showError("Errore di salvataggio su file!", e.getMessage());
         }
     }
 
