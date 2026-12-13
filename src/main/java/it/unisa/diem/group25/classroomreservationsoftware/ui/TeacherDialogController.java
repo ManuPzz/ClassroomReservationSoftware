@@ -49,13 +49,13 @@ public class TeacherDialogController {
             controller.editingTeacher = teacherToEdit;
 
             if(teacherToEdit != null){
-                dialogStage.setTitle("Modifica Docente:");
+                dialogStage.setTitle("Modifica Docente");
                 controller.nameField.setText(teacherToEdit.getName());
                 controller.lastNameField.setText(teacherToEdit.getLastName());
                 controller.emailField.setText(teacherToEdit.getMailAddr());
                 controller.emailField.setDisable(true); // In questo modo, la mail non si può modifcare
             } else {
-                dialogStage.setTitle("Nuovo Docente");
+                dialogStage.setTitle("Nuovo Docente:");
             }
 
             return controller;

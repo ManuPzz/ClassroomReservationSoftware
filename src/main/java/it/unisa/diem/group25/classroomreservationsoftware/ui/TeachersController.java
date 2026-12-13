@@ -1,7 +1,6 @@
 package it.unisa.diem.group25.classroomreservationsoftware.ui;
 
 import it.unisa.diem.group25.classroomreservationsoftware.archive.ArchiveException;
-import it.unisa.diem.group25.classroomreservationsoftware.management.InvalidDataException;
 import it.unisa.diem.group25.classroomreservationsoftware.management.ManagementException;
 import it.unisa.diem.group25.classroomreservationsoftware.management.ServiceManager;
 import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
@@ -185,9 +184,8 @@ public class TeachersController implements TabController {
      *
      * @post Nessuna modifica alla tabella, restituisce la lista
      * @return Lista dei docenti da mostrare (mai null).
-     * @throws InvalidDataException se il criterio di ricerca non è valido.
      */
-    private List<Teacher> loadFiltered() throws InvalidDataException{
+    private List<Teacher> loadFiltered() {
         String query = searchField.getText().trim();
         if(query.isEmpty()) {
             return serviceManager.getTeacherOperations().getTeachers();
@@ -211,7 +209,6 @@ public class TeachersController implements TabController {
     */
     @FXML
     private void onSearch() {
-        try {
             List<Teacher> result = loadFiltered();
             teachersTable.setItems(FXCollections.observableArrayList(result));
             selectedTeacher = null;
@@ -219,9 +216,6 @@ public class TeachersController implements TabController {
             if(result.isEmpty() && !searchField.getText().trim().isEmpty()) {
                 DialogHelper.showInfo("Nessun Risultato", "La ricerca non ha prodotto risultati.");
             }
-        } catch (InvalidDataException e ) {
-            DialogHelper.showError("Errore di ricerca", e.getMessage());
-        }
     }
     /**
      * @brief Ripristina l'elenco completo dei docenti svuotando il campo di ricerca.
@@ -241,11 +235,7 @@ public class TeachersController implements TabController {
      */
     @Override
     public void refresh() {
-        try {
             teachersTable.setItems(FXCollections.observableArrayList(loadFiltered()));
             selectedTeacher = null;
-        } catch (InvalidDataException e){
-            DialogHelper.showError("Errore di ricerca", e.getMessage());
-        }
     }
 }
