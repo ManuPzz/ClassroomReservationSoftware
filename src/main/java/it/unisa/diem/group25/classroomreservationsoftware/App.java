@@ -11,21 +11,54 @@
 
 package it.unisa.diem.group25.classroomreservationsoftware;
 
+import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;
+import it.unisa.diem.group25.classroomreservationsoftware.model.Reservation;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ArchiveException;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ArchiveStorage;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.BackupException;
 import it.unisa.diem.group25.classroomreservationsoftware.archive.BackupManager;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.TextFileHandler;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.TeacherFileHandler;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.TeachersArchive;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ClassroomFileHandler;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ClassroomsArchive;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.FileArchiveStorage;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ReservationFileHandler;
+import it.unisa.diem.group25.classroomreservationsoftware.archive.ReservationsArchive;
+import it.unisa.diem.group25.classroomreservationsoftware.management.ClassroomOperations;
+import it.unisa.diem.group25.classroomreservationsoftware.management.ClassroomsArchiveManager;
+import it.unisa.diem.group25.classroomreservationsoftware.management.ReservationOperations;
+import it.unisa.diem.group25.classroomreservationsoftware.management.ReservationsArchiveManager;
 import it.unisa.diem.group25.classroomreservationsoftware.management.ServiceManager;
+import it.unisa.diem.group25.classroomreservationsoftware.management.TeacherOperations;
+import it.unisa.diem.group25.classroomreservationsoftware.management.TeachersArchiveManager;
 import it.unisa.diem.group25.classroomreservationsoftware.ui.MainController;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class App extends Application {
-    private static Scene scene;
+    //private static Scene scene;
     private ServiceManager serviceManager;
-    private BackupManager backupManager;
+    private BackupManager  backupManager;
     private MainController mainController;
+
+    private static final String ARCHIVE_DIR_NAME       = "archives";
+    private static final String BACKUP_DIR_NAME        = "backup";
+    private static final String TEACHERS_FILE_NAME     = "teachers.csv";
+    private static final String CLASSROOMS_FILE_NAME   = "classrooms.csv";
+    private static final String RESERVATIONS_FILE_NAME = "reservations.csv";
+    private static final String MAINWIN_FXML_RESOURCE  = "ui/mainWindow.fxml";
+    private static final int    MAINWIN_DEFAULT_WIDTH  = 1000;
+    private static final int    MAINWIN_DEFAULT_HEIGHT = 700;
 
     /**
      * @brief Viene lanciata all'avvio dell'applicazione.
@@ -37,7 +70,15 @@ public class App extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(MAINWIN_FXML_RESOURCE));
+        Parent parent = fxmlLoader.load();
+        Scene scene = new Scene(parent, MAINWIN_DEFAULT_WIDTH, MAINWIN_DEFAULT_HEIGHT);
+
+        this.verifyAndRestoreBackup();
+        this.initStorage();
+        this.mainController = (MainController)fxmlLoader.getController();
+        this.mainController.init(this.serviceManager);
+
         stage.setScene(scene);
         stage.show();
     }
@@ -50,16 +91,8 @@ public class App extends Application {
      * 
      * @pre L'applicazione è in esecuzione.
      */
+    @Override 
     public void stop() {
-    }
-
-    static public void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
-    }
-
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-        return fxmlLoader.load();
     }
 
     /**
@@ -73,6 +106,58 @@ public class App extends Application {
      * @post Gli attributi serviceManager, backupManager e mainController sono instanziati e pronti all'uso.
      */
     private void initStorage() {
+        // Paths
+        Path dirPath;
+        Path bkPath;
+        Path teachersPath;
+        Path classroomsPath;
+        Path reservationsPath;
+
+        TeachersArchive teachersArchive;
+        ClassroomsArchive classroomsArchive;
+        ReservationsArchive reservationsArchive;
+
+        try {
+            dirPath = Paths.get(ARCHIVE_DIR_NAME);
+            bkPath = Paths.get(BACKUP_DIR_NAME);
+            Files.createDirectories(dirPath);
+            Files.createDirectories(bkPath);
+            teachersPath     = dirPath.resolve(TEACHERS_FILE_NAME);
+            classroomsPath   = dirPath.resolve(CLASSROOMS_FILE_NAME);
+            reservationsPath = dirPath.resolve(RESERVATIONS_FILE_NAME);
+        } catch (IOException e) {
+            System.out.println(String.format("error: cannot create of find archive files \"%s\"", e.getMessage()));
+            System.exit(1);
+            return;
+        }
+
+        // File handlers
+        TextFileHandler<Teacher> teacherFileHanler = new TeacherFileHandler(teachersPath);
+        TextFileHandler<Classroom> classroomFileHanler = new ClassroomFileHandler(classroomsPath);
+        TextFileHandler<Reservation> reservationFileHanler = new ReservationFileHandler(reservationsPath);
+
+        // Archive storage
+        ArchiveStorage archiveStorage = new FileArchiveStorage(teacherFileHanler, classroomFileHanler, reservationFileHanler);
+
+        // Archives
+        try {
+            teachersArchive = new TeachersArchive(archiveStorage);
+            classroomsArchive = new ClassroomsArchive(archiveStorage);
+            reservationsArchive = new ReservationsArchive(archiveStorage);
+        }
+        catch (ArchiveException e) {
+            System.out.println(String.format("error: cannot create archives \"%s\"", e.getMessage()));
+            System.exit(1);
+            return;
+        }
+
+        // Operations
+        ReservationOperations reservationOperations = new ReservationsArchiveManager(reservationsArchive, classroomsArchive, teachersArchive);
+        TeacherOperations teacherOperations = new TeachersArchiveManager(teachersArchive, reservationOperations);
+        ClassroomOperations classroomOperations = new ClassroomsArchiveManager(classroomsArchive, reservationOperations);
+
+        this.serviceManager = new ServiceManager(teacherOperations, classroomOperations, reservationOperations);
+        this.backupManager = new BackupManager(dirPath, bkPath);
     }
 
     /**
@@ -86,6 +171,21 @@ public class App extends Application {
      * @post I file di backup sono aggiornati ed integri.
      */
     private void verifyAndRestoreBackup() {
+        if (this.backupManager.verifyIntegrity()) {
+            try {
+                this.backupManager.createBackup();
+            } catch (BackupException e) {
+                System.out.println(String.format("error: cannot create backup \"%s\"", e.getMessage()));
+            }
+            return;
+        }
+        System.out.println("warning: archive data is corrupted, restoring backup");
+        try {
+            this.backupManager.restore();
+        } catch (BackupException e) {
+            System.out.println(String.format("error: cannot load backup \"%s\"", e.getMessage()));
+            System.exit(1);
+        }
     }
 
     public static void main(String[] args) {
