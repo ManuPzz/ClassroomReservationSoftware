@@ -9,7 +9,9 @@
  *
  */
 package it.unisa.diem.group25.classroomreservationsoftware.archive;
+
 import java.util.Collection;
+import java.util.Objects;
 
 import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;
 import it.unisa.diem.group25.classroomreservationsoftware.model.Reservation;
@@ -20,9 +22,9 @@ import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
  */
 public class FileArchiveStorage implements ArchiveStorage {
 
-    private FileHandler<Teacher> teacherHandler;
-    private FileHandler<Classroom> classroomHandler;
-    private FileHandler<Reservation> reservationHandler;
+    private final FileHandler<Teacher> th;
+    private final FileHandler<Classroom> ch;
+    private final FileHandler<Reservation> rh;
 
     /**
      * @brief Costruisce lo storage con i gestori dei tre tipi di file.

@@ -10,7 +10,12 @@
  */
 package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
+import java.util.HashMap;
+import java.util.Collection;
+import java.util.Objects;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
 
@@ -34,6 +39,18 @@ public class TeachersArchive implements Archive<Map<String, Teacher>> {
      *
      */
     public TeachersArchive(ArchiveStorage storage) throws ArchiveException {
+        
+        this.storage = Objects.requireNonNull(storage,"Lo storage non può essere null");
+
+        try {
+            Collection<Teacher> teacherCollection = storage.load(Teacher.class); // Leggo il file e creo una collection di teacher
+            this.data = new HashMap<>(teacherCollection.stream().collect(Collectors.toMap(
+                Teacher::getMailAddr,      // chiave
+                Function.identity() 
+            ))); // Popolo una mappa usando la mail come chiave e e la collection<Teacher>
+        } catch (IllegalStateException e) {
+            throw new CorruptedArchiveException("Errore nel caricamento dei dati", e);
+        }
     }
 
     /**
@@ -44,7 +61,7 @@ public class TeachersArchive implements Archive<Map<String, Teacher>> {
      */
     @Override
     public Map<String, Teacher> getData() {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        return data;
     }
 
     /**
@@ -55,6 +72,6 @@ public class TeachersArchive implements Archive<Map<String, Teacher>> {
      */
     @Override
     public void save() throws ArchiveException {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        storage.save(Teacher.class, data.values());
     }
 }

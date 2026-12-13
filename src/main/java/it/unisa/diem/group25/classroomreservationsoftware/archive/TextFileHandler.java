@@ -38,7 +38,7 @@ public abstract class TextFileHandler<T> implements FileHandler<T> {
      *
      */
     protected TextFileHandler(Path path) {
-        this.path = Objects.requireNonNull(path, "path non puÃ² essere null");
+        this.path = Objects.requireNonNull(path, "path non può essere null");
     }
 
     /**
