@@ -55,7 +55,7 @@ public class TeacherDialogController {
                 controller.emailField.setText(teacherToEdit.getMailAddr());
                 controller.emailField.setDisable(true); // In questo modo, la mail non si può modifcare
             } else {
-                dialogStage.setTitle("Nuovo Docente:");
+                dialogStage.setTitle("Nuovo Docente");
             }
 
             return controller;
