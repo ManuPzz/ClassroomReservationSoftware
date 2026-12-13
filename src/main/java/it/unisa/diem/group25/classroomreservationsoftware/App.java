@@ -46,19 +46,18 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class App extends Application {
-    //private static Scene scene;
     private ServiceManager serviceManager;
     private BackupManager  backupManager;
     private MainController mainController;
 
-    private static final String ARCHIVE_DIR_NAME       = "archives";
-    private static final String BACKUP_DIR_NAME        = "backup";
-    private static final String TEACHERS_FILE_NAME     = "teachers.csv";
-    private static final String CLASSROOMS_FILE_NAME   = "classrooms.csv";
-    private static final String RESERVATIONS_FILE_NAME = "reservations.csv";
-    private static final String MAINWIN_FXML_RESOURCE  = "ui/mainWindow.fxml";
-    private static final int    MAINWIN_DEFAULT_WIDTH  = 1000;
-    private static final int    MAINWIN_DEFAULT_HEIGHT = 700;
+    private static final String ARCHIVE_DIR_NAME       = "archives";           ///< Nome della directory contenente i file degli archivi
+    private static final String BACKUP_DIR_NAME        = "backup";             ///< Nome della directory contenente i backup
+    private static final String TEACHERS_FILE_NAME     = "teachers.csv";       ///< Nome del file dell'archivio dei docenti
+    private static final String CLASSROOMS_FILE_NAME   = "classrooms.csv";     ///< Nome del file dell'archivio delle aule
+    private static final String RESERVATIONS_FILE_NAME = "reservations.csv";   ///< Nome del file dell'archivio delle prenotazioni
+    private static final String MAINWIN_FXML_RESOURCE  = "ui/mainWindow.fxml"; ///< Percorso della risorsa FXML della main window relativo al package principale
+    private static final int    MAINWIN_DEFAULT_WIDTH  = 1000;                 ///< Larghezza primaria della finestra
+    private static final int    MAINWIN_DEFAULT_HEIGHT = 700;                  ///< Altezza primaria della finestra
 
     /**
      * @brief Viene lanciata all'avvio dell'applicazione.
@@ -188,6 +187,14 @@ public class App extends Application {
         }
     }
 
+    /**
+     * @brief Main function del programma.
+     * 
+     * Si limita solo ad eseguire il metodo launch() per
+     * eseguire l'applicazione JavaFX.
+     * 
+     * @param args Array dei parametri passati da riga di comando.
+     */
     public static void main(String[] args) {
         launch();
     }
