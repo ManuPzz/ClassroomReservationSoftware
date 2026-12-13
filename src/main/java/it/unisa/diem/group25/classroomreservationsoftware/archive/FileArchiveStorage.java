@@ -34,9 +34,10 @@ public class FileArchiveStorage implements ArchiveStorage {
      * @param[in] rh gestore del file delle prenotazioni.
      *
      */
-    public FileArchiveStorage(FileHandler<Teacher> th,
-                              FileHandler<Classroom> ch,
-                              FileHandler<Reservation> rh) {
+    public FileArchiveStorage(FileHandler<Teacher> th, FileHandler<Classroom> ch, FileHandler<Reservation> rh) {
+        this.th = Objects.requireNonNull(th, "Il gestore del file dei docenti non può essere null");
+        this.ch = Objects.requireNonNull(ch, "Il gestore del file delle aule non può essere null");
+        this.rh = Objects.requireNonNull(rh, "Il gestore del file delle prenotazioni non può essere null");
     }
 
     /**
@@ -52,8 +53,18 @@ public class FileArchiveStorage implements ArchiveStorage {
      *
      */
     @Override
+    @SuppressWarnings("unchecked")
     public <T> Collection<T> load(Class<T> type) throws ArchiveException {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        // I cast sono sicuri: in ogni ramo T coincide con il tipo dell'handler scelto.
+        if (type.equals(Teacher.class)) {
+            return (Collection<T>) th.read();
+        } else if (type.equals(Classroom.class)) {
+            return (Collection<T>) ch.read();
+        } else if (type.equals(Reservation.class)) {
+            return (Collection<T>) rh.read();
+        } else {
+            throw new ArchiveException("Tipo non supportato: " + type.getName());
+        }
     }
 
     /**
@@ -68,7 +79,17 @@ public class FileArchiveStorage implements ArchiveStorage {
      *
      */
     @Override
+    @SuppressWarnings("unchecked")
     public <T> void save(Class<T> type, Collection<T> data) throws ArchiveException {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        // I cast sono sicuri: in ogni ramo T coincide con il tipo dell'handler scelto.
+        if (type.equals(Teacher.class)) {
+            th.write((Collection<Teacher>) data);
+        } else if (type.equals(Classroom.class)) {
+            ch.write((Collection<Classroom>) data);
+        } else if (type.equals(Reservation.class)) {
+            rh.write((Collection<Reservation>) data);
+        } else {
+            throw new ArchiveException("Tipo non supportato: " + type.getName());
+        }
     }
 }
