@@ -19,6 +19,10 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Objects;
+import java.io.FileOutputStream; 
+import java.io.OutputStreamWriter;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.StandardCopyOption;
 
 /**
  * @brief Classe base dei gestori di file testuali.
@@ -80,14 +84,32 @@ public abstract class TextFileHandler<T> implements FileHandler<T> {
      */
     @Override
     public void write(Collection<T> items) throws ArchiveWriteException {
-        
-        try(BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)){
-            for (T item : items) {
-                writer.write(format(item));
-                writer.newLine();
+        Path tmp = path.resolveSibling(path.getFileName() + ".tmp"); // Creo un file temporaneo per evitare errori durante la scrittura del write
+
+        try {
+            try (FileOutputStream out = new FileOutputStream(tmp.toFile());
+                BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(out, StandardCharsets.UTF_8))) {
+                    for (T item : items) {
+                        writer.write(format(item));
+                        writer.newLine();
+                    }
+                    writer.flush();
+                    out.getFD().sync();
+                }
+
+            try {
+                Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING);
             }
-        } catch(IOException e){
-            throw new ArchiveWriteException("Errore di scrittura", e);
+        } catch (IOException e) {
+            throw new ArchiveWriteException("Errore di scrittura del file " + path, e);
+        } finally {
+            try {
+                Files.deleteIfExists(tmp);
+            } catch (IOException ignored) {
+                // pulizia del temporaneo: se non riesce, il prossimo write lo sovrascrive
+            }
         }
     }
 
