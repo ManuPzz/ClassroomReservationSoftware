@@ -10,7 +10,10 @@
  */
 package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
+import java.util.Collection;
+import java.util.Objects;
 import java.util.Set;
+import java.util.TreeSet;
 
 import it.unisa.diem.group25.classroomreservationsoftware.model.Reservation;
 
@@ -34,6 +37,14 @@ public class ReservationsArchive implements Archive<Set<Reservation>> {
      *
      */
     public ReservationsArchive(ArchiveStorage storage) throws ArchiveException {
+        this.storage = Objects.requireNonNull(storage,"Lo storage non può essere null");
+        
+        Collection<Reservation> reservationCollection = storage.load(Reservation.class);
+        this.data = new TreeSet<>(reservationCollection);
+
+        if (data.size() != reservationCollection.size()) {
+            throw new CorruptedArchiveException("Prenotazioni duplicate nel file");
+        }
     }
 
     /**
@@ -44,7 +55,7 @@ public class ReservationsArchive implements Archive<Set<Reservation>> {
      */
     @Override
     public Set<Reservation> getData() {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        return data;
     }
 
     /**
@@ -55,6 +66,6 @@ public class ReservationsArchive implements Archive<Set<Reservation>> {
      */
     @Override
     public void save() throws ArchiveException {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        storage.save(Reservation.class, data);
     }
 }
