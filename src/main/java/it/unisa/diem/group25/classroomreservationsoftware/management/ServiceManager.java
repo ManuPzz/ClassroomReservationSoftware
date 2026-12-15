@@ -28,7 +28,9 @@ public class ServiceManager {
      * @param[in] reservationOps Servizio per le prenotazioni.
      */
     public ServiceManager(TeacherOperations teacherOps, ClassroomOperations classroomOps, ReservationOperations reservationOps) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.teacherOps = teacherOps;
+        this.classroomOps = classroomOps;
+        this.reservationOps = reservationOps;
     }
 
     /**
