@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.stage.Stage;
 
 /**
  * @file MainController.java
@@ -35,6 +36,7 @@ public class MainController {
 
     private ServiceManager serviceManager;
     private TabController activeTab;
+    private Stage stage;
 
     /**
      * @brief Inizializza la finestra principale e i controller delle tre schede.
@@ -44,13 +46,14 @@ public class MainController {
      *
      * @param[in] serviceManager Istanza condivisa di ServiceManager.
      */
-    public void init(ServiceManager serviceManager) {
+    public void init(ServiceManager serviceManager, Stage mainStage) {
         this.serviceManager = serviceManager;
+        this.stage = mainStage;
 
         // Passa il serviceManager ai controller delle tre schede
-        teachersContentController.init(serviceManager);
-        classroomsContentController.init(serviceManager);
-        reservationsContentController.init(serviceManager);
+        teachersContentController.init(serviceManager, mainStage);
+        classroomsContentController.init(serviceManager, mainStage);
+        reservationsContentController.init(serviceManager, mainStage);
 
         // Imposta la scheda docenti come scheda attiva
         activeTab = teachersContentController;
@@ -124,7 +127,7 @@ public class MainController {
      */
     @FXML
     private void onCheckAvailability() {
-        AvailabilityDialogController dialog = AvailabilityDialogController.create(serviceManager);
+        AvailabilityDialogController dialog = AvailabilityDialogController.create(serviceManager, this.stage);
         if(dialog != null)
             dialog.showDialog();
     }

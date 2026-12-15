@@ -3,6 +3,7 @@ package it.unisa.diem.group25.classroomreservationsoftware.ui;
 import javafx.scene.control.Alert; // classe per creare le finestre di avviso, errore e conferma
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.stage.Stage;
 import java.util.Optional;
 
 /**@file DialogHelper.java
@@ -27,11 +28,12 @@ public class DialogHelper {
      * @param[in] message Messaggio da mostrare.
      * @return L'Alert pronto da mostrare con showAndWait().
      */
-    private static Alert buildAlert(Alert.AlertType type, String title, String message) {
+    private static Alert buildAlert(Alert.AlertType type, String title, String message, Stage mainStage) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
         alert.setHeaderText(null); // null: niente riquadro di testo aggiuntivo, la finestra resta pulita
         alert.setContentText(message);
+        alert.initOwner(mainStage);
         return alert;
     }
     
@@ -41,8 +43,8 @@ public class DialogHelper {
      * @param[in] title Titolo della finestra.
      * @param[in] message Messaggio da mostrare.
      */
-    public static void showInfo(String title, String message) {
-        buildAlert(Alert.AlertType.INFORMATION, title, message).showAndWait();
+    public static void showInfo(String title, String message, Stage mainStage) {
+        buildAlert(Alert.AlertType.INFORMATION, title, message, mainStage).showAndWait();
     }
 
     /**
@@ -51,8 +53,8 @@ public class DialogHelper {
      * @param[in] title Titolo della finestra.
      * @param[in] message Descrizione dell'errore (es. aula già occupata, campo mancante).
      */
-    public static void showError(String title, String message) {
-        buildAlert(Alert.AlertType.ERROR, title, message).showAndWait();
+    public static void showError(String title, String message, Stage mainStage) {
+        buildAlert(Alert.AlertType.ERROR, title, message, mainStage).showAndWait();
     }
 
     /**
@@ -62,8 +64,8 @@ public class DialogHelper {
      * @param[in] message Testo della richiesta di conferma.
      * @return true se l'utente conferma, false se annulla.
      */
-    public static boolean showConfirm(String title, String message) {
-        Optional<ButtonType> result = buildAlert(Alert.AlertType.CONFIRMATION, title, message).showAndWait(); // Apre la finestra di conferma e aspetta l'utente
+    public static boolean showConfirm(String title, String message, Stage mainStage) {
+        Optional<ButtonType> result = buildAlert(Alert.AlertType.CONFIRMATION, title, message, mainStage).showAndWait(); // Apre la finestra di conferma e aspetta l'utente
         /* result.isPresent controlla se c'è la risposta (true se è stato premuto un pulsante, false se no)
         *  result.get() == ButtonType.OK estrae il pulsante cliccato con .get() 
         *  e controlla se è proprio il pulsante OK
@@ -76,11 +78,12 @@ public class DialogHelper {
      *
      * @return ONLY_THIS, ALL_FUTURE oppure CANCEL se l'utente annulla o chiude la finestra con la X.
      */
-    public static int showRecurringDeleteChoice() {
+    public static int showRecurringDeleteChoice(Stage mainStage) {
             Alert alert = buildAlert(
             Alert.AlertType.CONFIRMATION,
             "Elimina prenotazione ricorrente",
-            "Quali occorrenze vuoi eliminare?"
+            "Quali occorrenze vuoi eliminare?",
+            mainStage
         );
         alert.setHeaderText("Questa prenotazione fa parte di una serie ricorrente.");
         

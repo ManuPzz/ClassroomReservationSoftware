@@ -34,16 +34,20 @@ public class TeacherDialogController {
      * @param[in] teacherToEdit Docente da modificare, oppure null per un nuovo inserimento.
      * @return Istanza configurata di TeacherDialogController.
      */
-    public static TeacherDialogController create(Teacher teacherToEdit) {
+    public static TeacherDialogController create(Teacher teacherToEdit, Stage ownerStage) {
         try{
             FXMLLoader loader = new FXMLLoader(TeacherDialogController.class.getResource
                 ("teacherDialog.fxml"));
             Parent root = loader.load();
             TeacherDialogController controller = loader.getController();
 
+            Scene scene = new Scene(root);
             Stage dialogStage = new Stage();
             dialogStage.initModality(Modality.APPLICATION_MODAL);
-            dialogStage.setScene(new Scene(root));
+            dialogStage.initOwner(ownerStage);
+            dialogStage.setScene(scene);
+            dialogStage.setResizable(false);
+            ThemeSetter.themeScene(scene);
             
             controller.stage = dialogStage;
             controller.editingTeacher = teacherToEdit;
@@ -60,7 +64,7 @@ public class TeacherDialogController {
 
             return controller;
         } catch (IOException e){
-            DialogHelper.showError("Errore interfaccia", "Impossibile aprire la finestra docente.");
+            DialogHelper.showError("Errore interfaccia", "Impossibile aprire la finestra docente.", ownerStage);
             return null;
         }
     }
@@ -97,13 +101,13 @@ public class TeacherDialogController {
 
         // Controllo se sono stati inseriti i campi obbligatori
         if(name.isEmpty() || lastName.isEmpty() || email.isEmpty()){
-            DialogHelper.showError("Dati mancanti", "Compila tutti i campi obbligatori");
+            DialogHelper.showError("Dati mancanti", "Compila tutti i campi obbligatori", this.stage);
             return;
         }
 
         // Controllo che la mail rispetti il formato "nome@unisa.it"
         if (!email.endsWith("@unisa.it") || email.indexOf('@') <= 0){
-            DialogHelper.showError("E-mail non valida", "L'indirizzo e-mail deve terminare con @unisa.it");
+            DialogHelper.showError("E-mail non valida", "L'indirizzo e-mail deve terminare con @unisa.it", this.stage);
             return;
         }
         

@@ -42,8 +42,8 @@ public class ReservationDialogController {
 
     private List<Classroom> classrooms;
     private List<Teacher> teachers;
-    private Stage stage;
     private Reservation result;
+    private Stage stage;
 
     /**
      * @brief Crea e configura la finestra modale di inserimento prenotazione.
@@ -52,7 +52,7 @@ public class ReservationDialogController {
      * @param[in] teachers   Elenco dei docenti selezionabili.
      * @return Istanza configurata di ReservationDialogController, oppure null se il caricamento fallisce.
      */
-    public static ReservationDialogController create(List<Classroom> classrooms, List<Teacher> teachers) {
+    public static ReservationDialogController create(List<Classroom> classrooms, List<Teacher> teachers, Stage ownerStage) {
         try {
             FXMLLoader loader = new FXMLLoader(
                 ReservationDialogController.class.getResource("reservationDialog.fxml")
@@ -60,10 +60,14 @@ public class ReservationDialogController {
             Parent root = loader.load();
             ReservationDialogController controller = loader.getController();
 
+            Scene scene = new Scene(root);
             Stage dialogStage = new Stage();
             dialogStage.setTitle("Nuova Prenotazione");
             dialogStage.initModality(Modality.APPLICATION_MODAL);
-            dialogStage.setScene(new Scene(root));
+            dialogStage.initOwner(ownerStage);
+            dialogStage.setScene(scene);
+            dialogStage.setResizable(false);
+            ThemeSetter.themeScene(scene);
 
             controller.stage = dialogStage;
             controller.classrooms = classrooms;
@@ -95,7 +99,7 @@ public class ReservationDialogController {
 
             return controller;
         } catch (IOException e) {
-            DialogHelper.showError("Errore interfaccia", "Impossibile aprire la finestra prenotazione.");
+            DialogHelper.showError("Errore interfaccia", "Impossibile aprire la finestra prenotazione.", ownerStage);
             return null;
         }
     }
@@ -144,7 +148,7 @@ public class ReservationDialogController {
         if (classIndex < 0 || teacherIndex < 0
                 || activityType.isEmpty() || activityName.isEmpty()
                 || date == null || startText.isEmpty() || endText.isEmpty()) {
-            DialogHelper.showError("Dati mancanti", "Compila tutti i campi obbligatori della prenotazione.");
+            DialogHelper.showError("Dati mancanti", "Compila tutti i campi obbligatori della prenotazione.", this.stage);
             return;
         }
 
@@ -155,23 +159,23 @@ public class ReservationDialogController {
             startTime = LocalTime.parse(startText);
             endTime = LocalTime.parse(endText);
         } catch (DateTimeParseException e) {
-            DialogHelper.showError("Orario non valido", "Inserisci gli orari nel formato HH:mm (es. 09:00).");
+            DialogHelper.showError("Orario non valido", "Inserisci gli orari nel formato HH:mm (es. 09:00).", this.stage);
             return;
         }
 
         if (!endTime.isAfter(startTime)) {
-            DialogHelper.showError("Orario non valido", "L'ora di fine deve essere successiva all'ora di inizio.");
+            DialogHelper.showError("Orario non valido", "L'ora di fine deve essere successiva all'ora di inizio.", this.stage);
             return;
         }
 
         // 3. Controllo data fine ricorrenza (solo se la ricorrenza settimanale è spuntata)
         if (isRecurring) {
             if (recurrenceEnd == null) {
-                DialogHelper.showError("Data mancante", "Seleziona la data di fine ricorrenza.");
+                DialogHelper.showError("Data mancante", "Seleziona la data di fine ricorrenza.", this.stage);
                 return;
             }
             if (recurrenceEnd.isBefore(date)) {
-                DialogHelper.showError("Data non valida", "La data di fine ricorrenza non può precedere la data iniziale.");
+                DialogHelper.showError("Data non valida", "La data di fine ricorrenza non può precedere la data iniziale.", this.stage);
                 return;
             }
         }

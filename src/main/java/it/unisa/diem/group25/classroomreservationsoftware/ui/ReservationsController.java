@@ -13,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.stage.Stage;
 
 /**
  * @file ReservationsController.java
@@ -44,6 +45,7 @@ public class ReservationsController implements TabController {
     // Liste di supporto per associare gli indici dei ComboBox agli oggetti Classroom
     private List<Classroom> classroomsList;
     private List<Teacher> teachersList;
+    private Stage mainStage;
 
     /**
      * @brief Inizializza il controller e carica le prenotazioni.
@@ -54,9 +56,10 @@ public class ReservationsController implements TabController {
      * @param[in] serviceManager Istanza condivisa di ServiceManager.
      * @see refresh()
      */
-    public void init(ServiceManager serviceManager) {
+    public void init(ServiceManager serviceManager, Stage mainStage) {
         reservationsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         this.serviceManager = serviceManager;
+        this.mainStage = mainStage;
 
         // Collega ciascuna colonna ai dati della prenotazione tramite SimpleStringProperty
         dateColumn.setCellValueFactory(
@@ -107,19 +110,19 @@ public class ReservationsController implements TabController {
         List<Classroom> classrooms = serviceManager.getClassroomOperations().getClassrooms();
         List<Teacher> teachers = serviceManager.getTeacherOperations().getTeachers();
 
-        ReservationDialogController dialog = ReservationDialogController.create(classrooms, teachers);
+        ReservationDialogController dialog = ReservationDialogController.create(classrooms, teachers, mainStage);
         if (dialog == null) return;
 
         Reservation newReservation = dialog.showDialog(); 
         if(newReservation != null) {
             try{
                 serviceManager.getReservationOperations().addReservation(newReservation);
-                DialogHelper.showInfo("Successo","Prenotazione inserita correttamente");
+                DialogHelper.showInfo("Successo","Prenotazione inserita correttamente", this.mainStage);
                 refresh();
             } catch (ManagementException e){
-                DialogHelper.showError("Errore di inserimento", e.getMessage());
+                DialogHelper.showError("Errore di inserimento", e.getMessage(), this.mainStage);
             } catch (ArchiveException e){
-                DialogHelper.showError("Errore di salvataggio su file!", e.getMessage());
+                DialogHelper.showError("Errore di salvataggio su file!", e.getMessage(), this.mainStage);
             }
         }
     }
@@ -148,7 +151,7 @@ public class ReservationsController implements TabController {
 @Override
     public void onDelete() {
         if (selectedReservation == null) {
-            DialogHelper.showError("Nessuna selezione", "Seleziona una prenotazione da eliminare.");
+            DialogHelper.showError("Nessuna selezione", "Seleziona una prenotazione da eliminare.", this.mainStage);
             return;
         }
 
@@ -159,7 +162,8 @@ public class ReservationsController implements TabController {
                     "Conferma Eliminazione",
                     "Vuoi eliminare definitivamente la prenotazione \""
                     + selectedReservation.getActivityName() + "\" del "
-                    + selectedReservation.getReservationDate() + "?"
+                    + selectedReservation.getReservationDate() + "?",
+                    this.mainStage
                 );
                 if (!confirm) {
                     return;
@@ -168,7 +172,7 @@ public class ReservationsController implements TabController {
                 serviceManager.getReservationOperations().deleteReservation(selectedReservation.getId());
             } else {
                 // Prenotazione ricorrente -> scelta tra "Solo questa", "Tutte le future" o "Annulla"
-                int choice = DialogHelper.showRecurringDeleteChoice();
+                int choice = DialogHelper.showRecurringDeleteChoice(this.mainStage);
                 if (choice == DialogHelper.CANCEL) {
                     return;
                 }
@@ -183,12 +187,12 @@ public class ReservationsController implements TabController {
                 }
             }
 
-            DialogHelper.showInfo("Successo", "Eliminazione completata con successo!");
+            DialogHelper.showInfo("Successo", "Eliminazione completata con successo!", this.mainStage);
             refresh();
         } catch (ManagementException e) {
-            DialogHelper.showError("Errore di eliminazione", e.getMessage());
+            DialogHelper.showError("Errore di eliminazione", e.getMessage(), this.mainStage);
         } catch (ArchiveException e) {
-            DialogHelper.showError("Errore di salvataggio su file!", e.getMessage());
+            DialogHelper.showError("Errore di salvataggio su file!", e.getMessage(), this.mainStage);
         }
     }
 
@@ -209,7 +213,7 @@ public class ReservationsController implements TabController {
         selectedReservation = null;
 
         if (result.isEmpty() && (selectedClassroom != null || selectedTeacher != null)) {
-            DialogHelper.showInfo("Nessun Risultato", "La ricerca non ha prodotto risultati.");
+            DialogHelper.showInfo("Nessun Risultato", "La ricerca non ha prodotto risultati.", this.mainStage);
         }
     }
 

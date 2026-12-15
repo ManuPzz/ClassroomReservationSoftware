@@ -52,7 +52,7 @@ public class AvailabilityDialogController {
      * @param[in] serviceManager Istanza condivisa di ServiceManager.
      * @return Istanza configurata di AvailabilityDialogController.
      */
-    public static AvailabilityDialogController create(ServiceManager serviceManager) {
+    public static AvailabilityDialogController create(ServiceManager serviceManager, Stage ownerStage) {
         try{
             // carica la grafica dal .fxml
             FXMLLoader loader = new FXMLLoader(AvailabilityDialogController.class.getResource("availabilityDialog.fxml"));
@@ -60,10 +60,14 @@ public class AvailabilityDialogController {
             AvailabilityDialogController controller = loader.getController();
             
             // finestra modale
+            Scene scene = new Scene(root);
             Stage dialogStage = new Stage();
             dialogStage.setTitle("Verifica disponibilità aule");
             dialogStage.initModality(Modality.APPLICATION_MODAL);
-            dialogStage.setScene(new Scene(root));
+            dialogStage.initOwner(ownerStage);
+            dialogStage.setScene(scene);
+            dialogStage.setResizable(false);
+            ThemeSetter.themeScene(scene);
 
             // salva i riferimenti
             controller.serviceManager = serviceManager;
@@ -93,7 +97,7 @@ public class AvailabilityDialogController {
 
             return controller;
         } catch (IOException e ){
-            DialogHelper.showError("Errore interfaccia","Impossibile aprire la finestra.");
+            DialogHelper.showError("Errore interfaccia","Impossibile aprire la finestra.", ownerStage);
             return null;
         }
     }
@@ -124,7 +128,7 @@ public class AvailabilityDialogController {
 
         // veriifica che tutti i campi siano validi
         if (date == null || startText.isEmpty() || endText.isEmpty()){
-            DialogHelper.showError("Dati mancanti", "Inserisci data, ora di inizio e di fine.");
+            DialogHelper.showError("Dati mancanti", "Inserisci data, ora di inizio e di fine.", this.stage);
             return;
         }
 
@@ -135,7 +139,7 @@ public class AvailabilityDialogController {
             start = LocalTime.parse(startText);
             end = LocalTime.parse(endText);
         } catch (DateTimeParseException e){
-            DialogHelper.showError("Formato orario non valido", "Inserisci gli orari nel formato HH:mm.");
+            DialogHelper.showError("Formato orario non valido", "Inserisci gli orari nel formato HH:mm.", this.stage);
             return;
         }
 
@@ -147,10 +151,10 @@ public class AvailabilityDialogController {
 
             // se la lista è vuota, informa l'utente
             if(freeClassrooms.isEmpty()) {
-                DialogHelper.showInfo("Nessuna aula libera.", "Non ci sono aule disponibili");
+                DialogHelper.showInfo("Nessuna aula libera.", "Non ci sono aule disponibili", this.stage);
             }
         } catch (InvalidDataException e) {
-            DialogHelper.showError("Fascia oraria non valida.", e.getMessage());
+            DialogHelper.showError("Fascia oraria non valida.", e.getMessage(), this.stage);
         }
     }
 
