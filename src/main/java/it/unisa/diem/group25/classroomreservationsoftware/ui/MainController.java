@@ -29,7 +29,7 @@ public class MainController {
        Quindi, visto che nel .fxml sono inclusi teachersContent, reservationContent e classroomsContent, FXMLLoader inietta automaticamente
        i controller nei rispettivi <fx:id>Controller.
     */
-@FXML private TeachersController teachersContentController;
+    @FXML private TeachersController teachersContentController;
     @FXML private ClassroomsController classroomsContentController;
     @FXML private ReservationsController reservationsContentController;
 
@@ -129,6 +129,6 @@ public class MainController {
             dialog.showDialog();
     }
 
-    // I quattro metodi con @FMXL sono collegati ai pulsanti nella UI. 
+    // I quattro metodi con @FXML sono collegati ai pulsanti nella UI. 
     // Visto che chiamiamo TabController, Java sceglie il metodo giusto dalla scheda attiva in autonomia.
 }

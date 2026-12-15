@@ -1,15 +1,9 @@
 package it.unisa.diem.group25.classroomreservationsoftware.ui;
 
-import it.unisa.diem.group25.classroomreservationsoftware.archive.ArchiveReadException;
-import it.unisa.diem.group25.classroomreservationsoftware.archive.BuildingConfigReader;
 import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;
 import java.io.IOException;
-import java.nio.file.Paths;
 import java.util.Arrays;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -23,24 +17,23 @@ import javafx.stage.Stage;
  * @file ClassroomDialogController.java
  * @brief Controller della finestra di inserimento/modifica di un'aula (IU 3.3).
  *
- * Raccoglie codice identificativo, nome, capienza e, tramite menù a tendina,
- * edificio e piano scelti tra quelli censiti. In modifica i campi sono precompilati.
+ * Raccoglie codice identificativo, nome, edificio, piano e capienza.
+ * In modifica i campi sono precompilati e il codice aula non è modificabile.
  * @author Clemente Meo
  */
 public class ClassroomDialogController {
 
-    private static final String BUILDING_CONFIG_PATH = "data/buildings.txt";
+    private static final List<Integer> DEFAULT_FLOORS = Arrays.asList(0, 1, 2, 3, 4, 5);
 
     @FXML private TextField idField;
     @FXML private TextField nameField;
-    @FXML private ComboBox<String> buildingCombo;
+    @FXML private TextField buildingField;
     @FXML private ComboBox<String> floorCombo;
     @FXML private TextField capacityField;
 
     private Classroom editingClassroom;
     private Stage stage;
     private Classroom result;
-    private Map<String, List<Integer>> buildingConfig;
 
     /**
      * @brief Crea il controller del dialogo.
@@ -50,12 +43,12 @@ public class ClassroomDialogController {
      */
     public static ClassroomDialogController create(Classroom classroomToEdit) {
         try {
-            // Carica il file grafico
-            FXMLLoader loader = new FXMLLoader(ClassroomDialogController.class.getResource("classroomDialog.fxml"));
+            FXMLLoader loader = new FXMLLoader(
+                ClassroomDialogController.class.getResource("classroomDialog.fxml")
+            );
             Parent root = loader.load();
             ClassroomDialogController controller = loader.getController();
 
-            // Crea la finestra modale
             Stage dialogStage = new Stage();
             dialogStage.initModality(Modality.APPLICATION_MODAL);
             dialogStage.setScene(new Scene(root));
@@ -63,31 +56,25 @@ public class ClassroomDialogController {
             controller.stage = dialogStage;
             controller.editingClassroom = classroomToEdit;
 
-            // Carica gli edifici dal file di configurazione (con dati di riserva se il file manca)
-            try {
-                BuildingConfigReader reader = new BuildingConfigReader(Paths.get(BUILDING_CONFIG_PATH));
-                controller.buildingConfig = reader.loadBuildingConfig();
-            } catch (ArchiveReadException | UnsupportedOperationException e) {
-                controller.buildingConfig = null;
+            // Popola il menù a tendina dei piani
+            for (int floor : DEFAULT_FLOORS) {
+                controller.floorCombo.getItems().add(floorToLabel(floor));
             }
-            if (controller.buildingConfig == null || controller.buildingConfig.isEmpty()) {
-                controller.buildingConfig = new LinkedHashMap<>();
-                controller.buildingConfig.put("Edificio F2", Arrays.asList(0, 1, 2));
-                controller.buildingConfig.put("Edificio F3", Arrays.asList(0, 1, 2));
-            }
-            controller.buildingCombo.setItems(
-                FXCollections.observableArrayList(controller.buildingConfig.keySet())
-            );
 
-            // Se siamo in modifica (dentro l'if), precompila i campi e blocca il codice aula
+            // Se siamo in modifica, precompila i campi e blocca il codice aula
             if (classroomToEdit != null) {
                 dialogStage.setTitle("Modifica Aula");
                 controller.idField.setText(String.valueOf(classroomToEdit.getId()));
                 controller.idField.setDisable(true);
                 controller.nameField.setText(classroomToEdit.getName());
-                controller.buildingCombo.setValue(classroomToEdit.getBuilding());
-                controller.onBuildingSelected();
-                controller.floorCombo.setValue(floorToLabel(classroomToEdit.getFloor()));
+                controller.buildingField.setText(classroomToEdit.getBuilding());
+
+                String floorLabel = floorToLabel(classroomToEdit.getFloor());
+                if (!controller.floorCombo.getItems().contains(floorLabel)) {
+                    controller.floorCombo.getItems().add(floorLabel);
+                }
+                controller.floorCombo.setValue(floorLabel);
+
                 controller.capacityField.setText(String.valueOf(classroomToEdit.getCapacity()));
             } else {
                 dialogStage.setTitle("Nuova Aula");
@@ -106,8 +93,6 @@ public class ClassroomDialogController {
      * @return La Classroom compilata se l'utente conferma, null se annulla.
      */
     public Classroom showDialog() {
-        // Apre la finestra di dialogo, mette in pausa il chiamante finché l'utente non chiude il form
-        // e restituisce l'oggetto Classroom salvato in result (oppure null se si annulla)
         result = null;
         if (stage != null) {
             stage.showAndWait();
@@ -116,45 +101,22 @@ public class ClassroomDialogController {
     }
 
     /**
-     * @brief Aggiorna i piani disponibili quando l'utente sceglie un edificio dal menù.
-     */
-    @FXML
-    private void onBuildingSelected() {
-        /* Collegato al menù a tendina degli edifici, ogni volta che l'utente sceglie un edificio, 
-           svuota il secondo menù e lo riempe con le etichette dei piani associati a quell'edificio.
-           (convertite tramite floorToLaber)
-        */
-
-        String selectedBuilding = buildingCombo.getValue();
-        floorCombo.getItems().clear();
-        floorCombo.setValue(null);
-
-        if (selectedBuilding != null && buildingConfig.containsKey(selectedBuilding)) {
-            List<Integer> floors = buildingConfig.get(selectedBuilding);
-            for (int floor : floors) {
-                floorCombo.getItems().add(floorToLabel(floor));
-            }
-        }
-    }
-
-    /**
      * @brief Valida i dati inseriti quando l'utente preme Conferma.
      */
     @FXML
     private void onConfirm() {
-        // Questo metodo è collegato al pulsante Conferma.
-        // Qui legge i campi obbligatori
         String idText = idField.getText().trim();
         String name = nameField.getText().trim();
-        String building = buildingCombo.getValue();
+        String building = buildingField.getText().trim();
         String floorLabel = floorCombo.getValue();
         String capacityText = capacityField.getText().trim();
 
-        // Verifica che i campi obbligatori siano inseriti
-        if (idText.isEmpty() || name.isEmpty() || building == null || floorLabel == null || capacityText.isEmpty()) {
+        // Verifica che tutti i campi obbligatori siano compilati
+        if (idText.isEmpty() || name.isEmpty() || building.isEmpty() || floorLabel == null || capacityText.isEmpty()) {
             DialogHelper.showError("Dati mancanti", "Compila tutti i campi obbligatori.");
             return;
         }
+
         int id;
         int capacity;
         try {
@@ -173,7 +135,7 @@ public class ClassroomDialogController {
             DialogHelper.showError("Valori non validi", "Codice aula e capienza devono essere maggiori di zero.");
             return;
         }
-        // Se è tutto ok, converte l'etichetta del piano nel rispettivo intero, crea l'oggetto Classroom in result e chiude la finestra.
+
         int floor = labelToFloor(floorLabel);
         result = new Classroom(id, name, building, floor, capacity);
         stage.close();
@@ -184,13 +146,10 @@ public class ClassroomDialogController {
      */
     @FXML
     private void onCancel() {
-        // Imposta result a null e chiude senza salvare
         result = null;
         stage.close();
     }
 
-
-    // questi due metodi sono da supporto per tradurre il numero del piano nella dicitura "Piano terra", 1° piano,..., "n"° piano
     /**
      * @brief Converte il numero del piano nell'etichetta da mostrare ("Piano terra", "1° piano", ..., "n° piano").
      */
