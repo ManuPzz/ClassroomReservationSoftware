@@ -1,5 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" />
+<VBox spacing="10.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="it.unisa.diem.group25.classroomreservationsoftware.ui.ClassroomsController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+
+    <!-- Barra di ricerca e filtro (IU 3.2) -->
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Filtra per:" />
+        <ComboBox fx:id="filterTypeCombo" prefWidth="150.0" />
+        <TextField fx:id="searchField" promptText="Inserisci testo o capienza minima..." HBox.hgrow="ALWAYS" />
+        <Button onAction="#onFilter" text="Cerca" />
+        <Button onAction="#onResetFilter" text="Mostra tutte" />
+    </HBox>
+
+    <!-- Tabella elenco aule (IU 3.1) -->
+    <TableView fx:id="classroomsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" prefWidth="90.0" text="Codice" />
+            <TableColumn fx:id="nameColumn" prefWidth="180.0" text="Nome" />
+            <TableColumn fx:id="buildingColumn" prefWidth="180.0" text="Edificio" />
+            <TableColumn fx:id="floorColumn" prefWidth="120.0" text="Piano" />
+            <TableColumn fx:id="capacityColumn" prefWidth="110.0" text="Capienza" />
+        </columns>
+    </TableView>
+</VBox>

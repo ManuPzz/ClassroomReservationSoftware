@@ -1,6 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.group25.classroomreservationsoftware.ui.ReservationDialogController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" />
+    <GridPane hgap="10.0" vgap="10.0">
+        <Label text="Aula:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <ComboBox fx:id="classroomCombo" prefWidth="250.0" promptText="Seleziona aula" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Docente:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <ComboBox fx:id="teacherCombo" prefWidth="250.0" promptText="Seleziona docente" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Tipo attività:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="activityTypeField" promptText="Es. Lezione, Esame, Seminario" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Denominazione:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="activityNameField" promptText="Es. Ingegneria del Software" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Data:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <DatePicker fx:id="datePicker" editable="false" prefWidth="250.0" promptText="Seleziona data" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <Label text="Ora inizio:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <TextField fx:id="startTimeField" promptText="HH:mm (es. 09:00)" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+        <Label text="Ora fine:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+        <TextField fx:id="endTimeField" promptText="HH:mm (es. 11:00)" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+        <Label text="Ricorrenza:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+        <CheckBox fx:id="recurringCheckBox" onAction="#onRecurringToggled" text="Ripeti ogni settimana" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+        <Label text="Fine ricorrenza:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+        <DatePicker fx:id="recurrenceEndDatePicker" prefWidth="250.0" promptText="Data ultima occorrenza" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button onAction="#onCancel" text="Annulla" />
+        <Button defaultButton="true" onAction="#onConfirm" text="Conferma" />
+    </HBox>
+</VBox>
