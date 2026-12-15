@@ -1,71 +1,134 @@
 package it.unisa.diem.group25.classroomreservationsoftware.ui;
 
 import it.unisa.diem.group25.classroomreservationsoftware.management.ServiceManager;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 
 /**
  * @file MainController.java
- * @brief Controller della finestra principale a schede.
- *
- * Gestisce le schede Prenotazioni, Aule e Docenti (IU 1.1), instrada i comandi
- * della toolbar (IU 1.2) alla scheda attiva e permette di passare da una scheda
- * all'altra con un click, conservando filtri e selezioni (IU 1.3).
+ * @brief Controller della finestra principale.
+ * 
+ * Gestisce la barra degli strumenti superiore e il cambio tra le tre schede (Docenti, Aula e Prenotazioni).
+ * Inoltra i comandi alla scheda attiva con l'interfaccia TabController
  * @author Clemente Meo
  */
 public class MainController {
+    
+    @FXML private TabPane mainTabPane;
+    @FXML private Tab teachersTab;
+    @FXML private Tab classroomsTab;
+    @FXML private Tab reservationsTab;
 
-    private ServiceManager serviceManager;              ///< Gestore centrale dei servizi.
-    private ReservationsController reservationsController; ///< Controller della scheda Prenotazioni.
-    private ClassroomsController classroomsController;     ///< Controller della scheda Aule.
-    private TeachersController teachersController;         ///< Controller della scheda Docenti.
-    private TabController activeTab;                        ///< Controller della scheda attualmente visibile.
+    @FXML private Button editButton; // editButton ci serve perché deve essere disabilitato singolarmente nella scheda prenotazioni.
+
+    /* In JavaFX, quando nel file .fxml associato (mainWindow.fxml) si include un altro file FXML, FXMLLoader carica
+       automaticamente anche il controller del file incluso e lo inietta in un attributo chiamato <fx:id>Controller
+       
+       Quindi, visto che nel .fxml sono inclusi teachersContent, reservationContent e classroomsContent, FXMLLoader inietta automaticamente
+       i controller nei rispettivi <fx:id>Controller.
+    */
+    @FXML private TeachersController teachersContentController;
+    @FXML private ClassroomsController classroomsContentController;
+    @FXML private ReservationsController reservationsContentController;
+
+    private ServiceManager serviceManager;
+    private TabController activeTab;
 
     /**
-     * @brief Inizializza i controller delle tre schede.
+     * @brief Inizializza la finestra principale e i controller delle tre schede.
      *
      * @pre serviceManager != null
-     * @post Le schede sono inizializzate e activeTab != null.
+     * @post Le schede sono inizializzate e la scheda attiva è Docenti
      *
      * @param[in] serviceManager Istanza condivisa di ServiceManager.
      */
     public void init(ServiceManager serviceManager) {
+        this.serviceManager = serviceManager;
+
+        // Passa il serviceManager ai controller delle tre schede
+        teachersContentController.init(serviceManager);
+        classroomsContentController.init(serviceManager);
+        reservationsContentController.init(serviceManager);
+
+        // Imposta la scheda docenti come scheda attiva
+        activeTab = teachersContentController;
+
+        // Il listener ascolta il cambio di scheda nel TabPane
+        mainTabPane.getSelectionModel().selectedItemProperty().addListener(
+            (obs, oldTab, newTab) -> onTabChanged(newTab)
+        );
     }
 
     /**
-     * @brief Cambia la scheda attiva.
+     * @brief Aggiorna il riferimento alla scheda attiva e i pulsanti.
+     * 
+     * Nella tab Prenotazioni il pulsante di Modifica è disabilitato
      *
-     * @pre newActiveTab != null
-     * @post I comandi della toolbar agiscono su newActiveTab; filtri e selezioni delle altre schede restano invariati.
-     *
-     * @param[in] newActiveTab Controller della scheda selezionata dall'utente.
+     * @param[in] selectedTab La nuova scheda selezionata
      */
-    public void onTabChanged(TabController newActiveTab) {
+    public void onTabChanged(Tab selectedTab) {
+        // Controlla quale Tab è aperta, se è Docenti o Aule, aggiorna il controller e abilita il pulsante modifica.
+        // Se è prenotazioni, aggiorna il controller e disabilita il tasto modifica.
+        if (selectedTab == teachersTab) {
+            activeTab = teachersContentController;
+            editButton.setDisable(false);
+        } else if (selectedTab == classroomsTab) {
+            activeTab = classroomsContentController;
+            editButton.setDisable(false);
+        } else if (selectedTab == reservationsTab) {
+            activeTab = reservationsContentController;
+            editButton.setDisable(true);
+        }
+
+        // Aggiorna la scheda (l'if serve per evitare che, all'avvio del programma, si faccia refresh su una scheda nulla.)
+        // Può capitare che il listener si attivi con newTab==null e, senza l'if, il programma crasherebbe con NullPointerException
+        if (activeTab != null) {
+            activeTab.refresh();
+        }
     }
 
     /**
-     * @brief Inoltra il comando "Inserisci" alla scheda attiva.
-     * @see TabController::onNew()
+     * @brief Inoltra il comando "Nuovo" alla scheda attiva.
      */
-    public void onToolbarNew() {
+    @FXML
+    private void onNew() {
+        if(activeTab != null)
+            activeTab.onNew();
     }
 
     /**
      * @brief Inoltra il comando "Modifica" alla scheda attiva.
      * @see TabController::onEdit()
      */
-    public void onToolbarEdit() {
+    @FXML
+    private void onEdit() {
+        if(activeTab != null)
+            activeTab.onEdit();
     }
 
     /**
      * @brief Inoltra il comando "Elimina" alla scheda attiva.
      * @see TabController::onDelete()
      */
-    public void onToolbarDelete() {
+    @FXML
+    private void onDelete() {
+        if(activeTab != null)
+            activeTab.onDelete();
     }
 
     /**
-     * @brief Apre il modulo di verifica della disponibilità delle aule (IU 4.3, CU-11).
+     * @brief Apre il modulo di verifica della disponibilità delle aule.
      * @see AvailabilityDialogController
      */
-    public void onCheckAvailability() {
+    @FXML
+    private void onCheckAvailability() {
+        AvailabilityDialogController dialog = AvailabilityDialogController.create(serviceManager);
+        if(dialog != null)
+            dialog.showDialog();
     }
+
+    // I quattro metodi con @FXML sono collegati ai pulsanti nella UI. 
+    // Visto che chiamiamo TabController, Java sceglie il metodo giusto dalla scheda attiva in autonomia.
 }

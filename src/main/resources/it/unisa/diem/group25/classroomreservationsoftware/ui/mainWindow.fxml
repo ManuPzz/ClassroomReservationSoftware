@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="it.unisa.diem.group25.classroomreservationsoftware.ui.MainController">
+
+    <!-- Barra superiore dei comandi comuni -->
+    <top>
+        <ToolBar>
+            <Button onAction="#onNew" text="Nuovo" />
+            <Button fx:id="editButton" onAction="#onEdit" text="Modifica" />
+            <Button onAction="#onDelete" text="Elimina" />
+            <Separator orientation="VERTICAL" />
+            <Button onAction="#onCheckAvailability" text="Verifica disponibilità aule" />
+        </ToolBar>
+    </top>
+
+    <!-- Area centrale con le tre schede -->
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="teachersTab" text="Docenti">
+                    <content>
+                        <fx:include fx:id="teachersContent" source="teachersTab.fxml" />
+                    </content>
+                </Tab>
+                <Tab fx:id="classroomsTab" text="Aule">
+                    <content>
+                        <fx:include fx:id="classroomsContent" source="classroomsTab.fxml" />
+                    </content>
+                </Tab>
+                <Tab fx:id="reservationsTab" text="Prenotazioni">
+                    <content>
+                        <fx:include fx:id="reservationsContent" source="reservationsTab.fxml" />
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
