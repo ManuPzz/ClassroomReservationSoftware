@@ -383,7 +383,7 @@ L'applicazione fornisce un'interfaccia grafica per consentire all'utente di gest
 ### 5.1 Tabella dei Requisiti non Funzionali
 
 | ID | Descrizione | Priorità | Verifica |
-|----|-------------|---|----------------|
+|----|----------|---|----------------|
 | **RNF 1** | **Affidabilità e integrità dati** | | |
 | RNF 1.1 | Persistenza dati | ALTA | I dati inseriti in una sessione devono permanere nella sessione successiva. |
 | RNF 1.2 | Integrità dati | ALTA | L'applicazione deve garantire che le operazioni di inserimento, modifica e cancellazione non producano dati incoerenti e che le modifiche siano riportate correttamente nell'archivio. |
@@ -872,8 +872,8 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01
 - **Interfaccia utente:** IU 2.3, IU 5.2, IU 5.3
-- **Classe/Modulo Java:** —
-- **Caso di test:** —
+- **Classe/Modulo Java:** `management.TeachersArchiveManager`
+- **Caso di test:** --
 - **Requisiti/Dati correlati:** BF 1.1, ED 1.1, ED 1.2, ED 1.3, RNF 1.1
 
 ---
@@ -882,7 +882,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-02
 - **Interfaccia utente:** IU 2.3, IU 2.4, IU 5.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.TeachersArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** ED 1.1, ED 1.2, ED 1.3, RNF 1.2
 
@@ -892,7 +892,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-03
 - **Interfaccia utente:** IU 2.4, IU 5.1, IU 5.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.TeachersArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** BF 1.2, FI 3.2
 
@@ -902,7 +902,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-04
 - **Interfaccia utente:** IU 2.1, IU 1.1
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.TeachersArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** ED 1.1, ED 1.2, ED 1.3
 
@@ -912,7 +912,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-05
 - **Interfaccia utente:** IU 2.2
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.TeachersArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** ED 1.2, ED 1.3
 
@@ -922,7 +922,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-06
 - **Interfaccia utente:** IU 3.3, IU 5.2, IU 5.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ClassroomsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** BF 2.1, ED 2.1, ED 2.2, ED 2.3, ED 2.4, ED 2.5, RNF 1.1
 
@@ -932,7 +932,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-07
 - **Interfaccia utente:** IU 3.3, IU 3.4, IU 5.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ClassroomsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** ED 2.1, ED 2.2, ED 2.3, ED 2.4, ED 2.5, RNF 1.2
 
@@ -942,7 +942,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-08
 - **Interfaccia utente:** IU 3.4, IU 5.1, IU 5.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ClassroomsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** BF 2.2, FI 3.2
 
@@ -952,7 +952,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-09
 - **Interfaccia utente:** IU 3.1, IU 1.1
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ClassroomsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** ED 2.1, ED 2.2, ED 2.3, ED 2.4, ED 2.5
 
@@ -962,7 +962,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-10
 - **Interfaccia utente:** IU 3.2
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ClassroomsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** ED 2.1, ED 2.2, ED 2.5
 
@@ -972,7 +972,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-12
 - **Interfaccia utente:** IU 4.4, IU 5.2, IU 5.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ReservationsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1.1, BF 3.1, ED 3.1, ED 3.2, ED 3.3, ED 3.4, ED 3.5, ED 3.6, ED 3.7, RNF 1.2
 
@@ -982,7 +982,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-12
 - **Interfaccia utente:** IU 4.4
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ReservationsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1, ED 3.8, ED 3.8.1
 
@@ -992,7 +992,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-13
 - **Interfaccia utente:** IU 4.5, IU 5.1, IU 5.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ReservationsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** BF 3.2, ED 3.8, FI 1.3, FI 2.3
 
@@ -1002,7 +1002,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-14
 - **Interfaccia utente:** IU 4.1
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ReservationsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** ED 3.1, ED 3.2, ED 3.3, ED 3.4, ED 3.5, ED 3.6, ED 3.7
 
@@ -1012,7 +1012,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-14
 - **Interfaccia utente:** IU 4.2
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ReservationsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** ED 3.1, ED 3.2
 
@@ -1022,7 +1022,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-11
 - **Interfaccia utente:** IU 4.3, IU 5.2
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `management.ReservationsArchiveManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** ED 3.5, ED 3.6, ED 3.7, ED 2.1
 
@@ -1032,8 +1032,8 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01
 - **Interfaccia utente:** IU 2.3, IU 5.3
-- **Classe/Modulo Java:** —
-- **Caso di test:** —
+- **Classe/Modulo Java:** `archive.TeacherFileHandler`
+- **Caso di test:** `archive.TeacherFileHandlerTests`
 - **Requisiti/Dati correlati:** FI 1.1, RNF 1.1
 
 ---
@@ -1042,8 +1042,8 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-03
 - **Interfaccia utente:** IU 2.4, IU 5.1, IU 5.3
-- **Classe/Modulo Java:** —
-- **Caso di test:** —
+- **Classe/Modulo Java:** `archive.TeacherFileHandler`
+- **Caso di test:** `archive.TeacherFileHandlerTests`
 - **Requisiti/Dati correlati:** FI 1.3, FI 3.2, RNF 1.1, RNF 1.2
 
 ---
@@ -1052,8 +1052,8 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-06
 - **Interfaccia utente:** IU 3.3, IU 5.3
-- **Classe/Modulo Java:** —
-- **Caso di test:** —
+- **Classe/Modulo Java:** `archive.ClassroomFileHandler`
+- **Caso di test:** `archive.ClassroomFileHandlerTests`
 - **Requisiti/Dati correlati:** FI 2.1, RNF 1.1
 
 ---
@@ -1062,8 +1062,8 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-08
 - **Interfaccia utente:** IU 3.4, IU 5.1, IU 5.3
-- **Classe/Modulo Java:** —
-- **Caso di test:** —
+- **Classe/Modulo Java:** `archive.ClassroomFileHandler`
+- **Caso di test:** `archive.ClassroomFileHandlerTests`
 - **Requisiti/Dati correlati:** FI 2.3, FI 3.2, RNF 1.1, RNF 1.2
 
 ---
@@ -1072,8 +1072,8 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-12
 - **Interfaccia utente:** IU 4.4, IU 5.2, IU 5.3
-- **Classe/Modulo Java:** —
-- **Caso di test:** —
+- **Classe/Modulo Java:** `archive.ReservationFileHandler`
+- **Caso di test:** `archive.ReservationFileHandlerTests`
 - **Requisiti/Dati correlati:** FI 3.1, FI 3.1.1, RNF 1.1, RNF 1.2
 
 ---
@@ -1082,8 +1082,8 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-13
 - **Interfaccia utente:** IU 4.5, IU 5.1, IU 5.3
-- **Classe/Modulo Java:** —
-- **Caso di test:** —
+- **Classe/Modulo Java:** `archive.ReservationFileHandler`
+- **Caso di test:** `archive.ReservationFileHandlerTests`
 - **Requisiti/Dati correlati:** FI 3.2, RNF 1.1
 
 ---
@@ -1092,7 +1092,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01, CU-02
 - **Interfaccia utente:** IU 2.1, IU 2.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Teacher`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 1.1, FI 1.2, FI 1.4
 
@@ -1102,7 +1102,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01, CU-02, CU-05
 - **Interfaccia utente:** IU 2.1, IU 2.2, IU 2.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Teacher`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 1.1, FI 1.2, FI 1.4, FI 1.5
 
@@ -1112,7 +1112,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01, CU-02, CU-05
 - **Interfaccia utente:** IU 2.1, IU 2.2, IU 2.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Teacher`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 1.1, FI 1.2, FI 1.5, ED 3.2
 
@@ -1122,7 +1122,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-06, CU-07, CU-10
 - **Interfaccia utente:** IU 3.1, IU 3.2, IU 3.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Classroom`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 2.1, FI 2.2, FI 2.5, ED 3.1
 
@@ -1132,7 +1132,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-06, CU-07, CU-10
 - **Interfaccia utente:** IU 3.1, IU 3.2, IU 3.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Classroom`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 2.1, FI 2.2, FI 2.5
 
@@ -1142,7 +1142,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-06, CU-07
 - **Interfaccia utente:** IU 3.1, IU 3.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Classroom`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 2.1, FI 2.2, BF 2.1
 
@@ -1152,7 +1152,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-06, CU-07
 - **Interfaccia utente:** IU 3.1, IU 3.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Classroom`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 2.1, FI 2.2, BF 2.1
 
@@ -1162,7 +1162,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-06, CU-07, CU-10
 - **Interfaccia utente:** IU 3.1, IU 3.2, IU 3.3
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Classroom`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 2.1, FI 2.2, FI 2.5
 
@@ -1172,7 +1172,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-12, CU-14
 - **Interfaccia utente:** IU 4.1, IU 4.2, IU 4.4
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Reservation`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1, FI 3.3, FI 3.4, ED 2.1
 
@@ -1182,7 +1182,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-12, CU-14
 - **Interfaccia utente:** IU 4.1, IU 4.2, IU 4.4
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Reservation`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1, FI 3.3, FI 3.4, ED 1.3
 
@@ -1192,7 +1192,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-12
 - **Interfaccia utente:** IU 4.1, IU 4.4
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Reservation`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1, FI 3.3
 
@@ -1202,7 +1202,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-12
 - **Interfaccia utente:** IU 4.1, IU 4.4
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Reservation`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1, FI 3.3
 
@@ -1212,7 +1212,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-11, CU-12, CU-14
 - **Interfaccia utente:** IU 4.1, IU 4.3, IU 4.4
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Reservation`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1, FI 3.3, FI 3.5
 
@@ -1222,7 +1222,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-11, CU-12, CU-14
 - **Interfaccia utente:** IU 4.1, IU 4.3, IU 4.4
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Reservation`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1, FI 3.3, FI 3.5
 
@@ -1232,7 +1232,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-11, CU-12, CU-14
 - **Interfaccia utente:** IU 4.1, IU 4.3, IU 4.4
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Reservation`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1, FI 3.3, FI 3.5
 
@@ -1242,7 +1242,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-12, CU-13
 - **Interfaccia utente:** IU 4.4, IU 4.5
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Reservation`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1.1, FI 3.2, ED 3.8.1
 
@@ -1252,7 +1252,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-12
 - **Interfaccia utente:** IU 4.4
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `model.Reservation`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1.1, ED 3.8
 
@@ -1262,7 +1262,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-04, CU-09
 - **Interfaccia utente:** —
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `ui.MainController`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** RNF 2.1
 
@@ -1272,7 +1272,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01, CU-02, CU-03, CU-06, CU-07, CU-08
 - **Interfaccia utente:** —
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `ui.MainController`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** RNF 2.1
 
@@ -1282,7 +1282,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-04, CU-09
 - **Interfaccia utente:** —
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `ui.MainController`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** RNF 2.1
 
@@ -1292,7 +1292,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-03, CU-08, CU-13
 - **Interfaccia utente:** —
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `ui.DialogHelper`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 1.3, FI 2.3, FI 3.2, BF 1.2, BF 2.2, BF 3.2
 
@@ -1302,7 +1302,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01, CU-06, CU-11, CU-12
 - **Interfaccia utente:** —
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `ui.DialogHelper`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 3.1, RNF 1.2
 
@@ -1312,7 +1312,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01, CU-02, CU-03, CU-06, CU-07, CU-08, CU-12, CU-13
 - **Interfaccia utente:** —
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `ui.DialogHelper`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** RNF 1.2
 
@@ -1322,7 +1322,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01, CU-02, CU-03, CU-06, CU-07, CU-08, CU-12, CU-13
 - **Interfaccia utente:** —
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `archive.FileArchiveStorage`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** BF 1.1, BF 1.2, BF 2.1, BF 2.2, BF 3.1, BF 3.2
 
@@ -1332,7 +1332,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-01, CU-02, CU-03, CU-06, CU-07, CU-08, CU-12, CU-13
 - **Interfaccia utente:** IU 5.2
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `archive.BackupManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** FI 1.2, FI 2.2, FI 3.1, BF 1.2, BF 2.2
 
@@ -1342,7 +1342,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-15
 - **Interfaccia utente:** —
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `archive.BackupManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** RNF 1.1
 
@@ -1352,7 +1352,7 @@ Permette al sistema di creare automaticamente una copia di backup dell'archivio 
 
 - **Caso d'uso:** CU-15
 - **Interfaccia utente:** —
-- **Classe/Modulo Java:** —
+- **Classe/Modulo Java:** `archive.BackupManager`
 - **Caso di test:** —
 - **Requisiti/Dati correlati:** RNF 1.1, RNF 1.3
 
