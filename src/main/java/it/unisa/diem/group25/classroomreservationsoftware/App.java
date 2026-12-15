@@ -11,9 +11,7 @@
 
 package it.unisa.diem.group25.classroomreservationsoftware;
 
-import it.unisa.diem.group25.classroomreservationsoftware.model.Teacher;
-import it.unisa.diem.group25.classroomreservationsoftware.model.Classroom;
-import it.unisa.diem.group25.classroomreservationsoftware.model.Reservation;
+import it.unisa.diem.group25.classroomreservationsoftware.model.*;
 import it.unisa.diem.group25.classroomreservationsoftware.archive.ArchiveException;
 import it.unisa.diem.group25.classroomreservationsoftware.archive.ArchiveStorage;
 import it.unisa.diem.group25.classroomreservationsoftware.archive.BackupException;
@@ -33,6 +31,7 @@ import it.unisa.diem.group25.classroomreservationsoftware.management.Reservation
 import it.unisa.diem.group25.classroomreservationsoftware.management.ServiceManager;
 import it.unisa.diem.group25.classroomreservationsoftware.management.TeacherOperations;
 import it.unisa.diem.group25.classroomreservationsoftware.management.TeachersArchiveManager;
+import it.unisa.diem.group25.classroomreservationsoftware.ui.DialogHelper;
 import it.unisa.diem.group25.classroomreservationsoftware.ui.MainController;
 
 import javafx.application.Application;
@@ -44,20 +43,21 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Locale;
 
 public class App extends Application {
     private ServiceManager serviceManager;
     private BackupManager  backupManager;
     private MainController mainController;
 
-    private static final String ARCHIVE_DIR_NAME       = "archives";           ///< Nome della directory contenente i file degli archivi
-    private static final String BACKUP_DIR_NAME        = "backup";             ///< Nome della directory contenente i backup
-    private static final String TEACHERS_FILE_NAME     = "teachers.csv";       ///< Nome del file dell'archivio dei docenti
-    private static final String CLASSROOMS_FILE_NAME   = "classrooms.csv";     ///< Nome del file dell'archivio delle aule
-    private static final String RESERVATIONS_FILE_NAME = "reservations.csv";   ///< Nome del file dell'archivio delle prenotazioni
-    private static final String MAINWIN_FXML_RESOURCE  = "ui/mainWindow.fxml"; ///< Percorso della risorsa FXML della main window relativo al package principale
-    private static final int    MAINWIN_DEFAULT_WIDTH  = 1000;                 ///< Larghezza primaria della finestra
-    private static final int    MAINWIN_DEFAULT_HEIGHT = 700;                  ///< Altezza primaria della finestra
+    private static final String ARCHIVE_DIR_NAME       = "archives";           // directory contenente i file degli archivi
+    private static final String BACKUP_DIR_NAME        = "backup";             // directory contenente i backup
+    private static final String TEACHERS_FILE_NAME     = "teachers.csv";       // file dell'archivio dei docenti
+    private static final String CLASSROOMS_FILE_NAME   = "classrooms.csv";     // file dell'archivio delle aule
+    private static final String RESERVATIONS_FILE_NAME = "reservations.csv";   // file dell'archivio delle prenotazioni
+    private static final String MAINWIN_FXML_RESOURCE  = "ui/mainWindow.fxml"; // percorso del .fxml della main window
+    private static final int    MAINWIN_DEFAULT_WIDTH  = 1000;                 // larghezza della finestra
+    private static final int    MAINWIN_DEFAULT_HEIGHT = 700;                  // altezza della finestra
 
     /**
      * @brief Viene lanciata all'avvio dell'applicazione.
@@ -69,15 +69,17 @@ public class App extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
+        Locale.setDefault(Locale.ITALY);
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(MAINWIN_FXML_RESOURCE));
         Parent parent = fxmlLoader.load();
         Scene scene = new Scene(parent, MAINWIN_DEFAULT_WIDTH, MAINWIN_DEFAULT_HEIGHT);
 
-        this.verifyAndRestoreBackup();
         this.initStorage();
-        this.mainController = (MainController)fxmlLoader.getController();
+
+        this.mainController = fxmlLoader.getController();
         this.mainController.init(this.serviceManager);
 
+        stage.setTitle("Gestione Prenotazione Aule");
         stage.setScene(scene);
         stage.show();
     }
@@ -92,6 +94,13 @@ public class App extends Application {
      */
     @Override 
     public void stop() {
+        if(this.backupManager != null) {
+            try{
+                this.backupManager.createBackup();
+            } catch (BackupException e ) {
+                DialogHelper.showError("Errore Backup", "Impossibile creare il backup alla chiusura: " + e.getMessage());
+            }
+        }
     }
 
     /**
@@ -125,10 +134,14 @@ public class App extends Application {
             classroomsPath   = dirPath.resolve(CLASSROOMS_FILE_NAME);
             reservationsPath = dirPath.resolve(RESERVATIONS_FILE_NAME);
         } catch (IOException e) {
-            System.out.println(String.format("error: cannot create of find archive files \"%s\"", e.getMessage()));
+            DialogHelper.showError("Errore Critico", "Impossibile creare le cartelle di archivio: " + e.getMessage());
             System.exit(1);
             return;
         }
+
+        // Istanzia subito BackupManager e verifica/ripristina i file prima di leggerli
+        this.backupManager = new BackupManager(dirPath, bkPath);
+        this.verifyAndRestoreBackup(teachersPath, classroomsPath, reservationsPath);
 
         // File handlers
         TextFileHandler<Teacher> teacherFileHanler = new TeacherFileHandler(teachersPath);
@@ -138,14 +151,13 @@ public class App extends Application {
         // Archive storage
         ArchiveStorage archiveStorage = new FileArchiveStorage(teacherFileHanler, classroomFileHanler, reservationFileHanler);
 
-        // Archives
+        // carica gli archivi in memoria
         try {
             teachersArchive = new TeachersArchive(archiveStorage);
             classroomsArchive = new ClassroomsArchive(archiveStorage);
             reservationsArchive = new ReservationsArchive(archiveStorage);
-        }
-        catch (ArchiveException e) {
-            System.out.println(String.format("error: cannot create archives \"%s\"", e.getMessage()));
+        } catch (ArchiveException e) {
+            DialogHelper.showError("Errore Critico", "Impossibile caricare gli archivi: " + e.getMessage());            
             System.exit(1);
             return;
         }
@@ -156,7 +168,6 @@ public class App extends Application {
         ClassroomOperations classroomOperations = new ClassroomsArchiveManager(classroomsArchive, reservationOperations);
 
         this.serviceManager = new ServiceManager(teacherOperations, classroomOperations, reservationOperations);
-        this.backupManager = new BackupManager(dirPath, bkPath);
     }
 
     /**
@@ -169,21 +180,23 @@ public class App extends Application {
      * @pre I file di backup esistono.
      * @post I file di backup sono aggiornati ed integri.
      */
-    private void verifyAndRestoreBackup() {
+    private void verifyAndRestoreBackup(Path teachersPath, Path classroomsPath, Path reservationsPath) {
         if (this.backupManager.verifyIntegrity()) {
-            try {
-                this.backupManager.createBackup();
-            } catch (BackupException e) {
-                System.out.println(String.format("error: cannot create backup \"%s\"", e.getMessage()));
-            }
             return;
         }
-        System.out.println("warning: archive data is corrupted, restoring backup");
         try {
             this.backupManager.restore();
+            DialogHelper.showInfo("Ripristino Archivio", "L'archivio principale era danneggiato ed è stato ripristinato dal backup.");
         } catch (BackupException e) {
-            System.out.println(String.format("error: cannot load backup \"%s\"", e.getMessage()));
-            System.exit(1);
+            try {
+                Files.write(teachersPath, new byte[0]);
+                Files.write(classroomsPath, new byte[0]);
+                Files.write(reservationsPath, new byte[0]);
+                DialogHelper.showInfo("Archivio Inizializzato", "Nessun archivio o backup valido trovato: avviato con archivio vuoto.");
+            } catch (IOException ioEx) {
+                DialogHelper.showError("Errore Critico", "Impossibile creare i file di archivio.");
+                System.exit(1);
+            }
         }
     }
 
