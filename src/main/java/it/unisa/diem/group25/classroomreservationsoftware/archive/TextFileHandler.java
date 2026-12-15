@@ -57,9 +57,18 @@ public abstract class TextFileHandler<T> implements FileHandler<T> {
     public Collection<T> read() throws ArchiveException {
         Collection<T> items = new ArrayList<>();
         String line;
+        boolean firstLine = true;
 
         try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             while ((line = reader.readLine()) != null) {
+                if (firstLine) {
+                    // Il BOM UTF-8 (\uFEFF) puo' essere aggiunto da alcuni editor di Windows
+                    if (line.startsWith("\uFEFF")) {
+                        line = line.substring(1);
+                    }
+                    firstLine = false;
+                }
+            
                 if (line.trim().isEmpty()) {
                     continue;
                 }
