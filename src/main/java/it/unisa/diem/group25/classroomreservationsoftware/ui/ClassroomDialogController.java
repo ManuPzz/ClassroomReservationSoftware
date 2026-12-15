@@ -41,7 +41,7 @@ public class ClassroomDialogController {
      * @param[in] classroomToEdit Aula da modificare, oppure null per un nuovo inserimento.
      * @return Istanza configurata di ClassroomDialogController, oppure null se si verifica un errore.
      */
-    public static ClassroomDialogController create(Classroom classroomToEdit) {
+    public static ClassroomDialogController create(Classroom classroomToEdit, Stage ownerStage) {
         try {
             FXMLLoader loader = new FXMLLoader(
                 ClassroomDialogController.class.getResource("classroomDialog.fxml")
@@ -51,7 +51,9 @@ public class ClassroomDialogController {
 
             Stage dialogStage = new Stage();
             dialogStage.initModality(Modality.APPLICATION_MODAL);
+            dialogStage.initOwner(ownerStage);
             dialogStage.setScene(new Scene(root));
+            dialogStage.setResizable(false);
 
             controller.stage = dialogStage;
             controller.editingClassroom = classroomToEdit;

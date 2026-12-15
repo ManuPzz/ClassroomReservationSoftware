@@ -12,6 +12,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 /**
  * @file TeachersController.java
@@ -37,6 +38,7 @@ public class TeachersController implements TabController {
     @FXML private TableColumn<Teacher, String> emailColumn; // Colonna E-mail
 
     private ServiceManager serviceManager; // Riferimento al gestore dei dati in archivio
+    private Stage mainStage;
 
     /**
      * @brief Inizializza il controller e carica i docenti.
@@ -46,9 +48,10 @@ public class TeachersController implements TabController {
      * @param[in] serviceManager Istanza condivisa di ServiceManager.
      * @see refresh()
      */
-    public void init(ServiceManager serviceManager) {
+    public void init(ServiceManager serviceManager, Stage mainStage) {
         teachersTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         this.serviceManager = serviceManager;
+        this.mainStage = mainStage;
 
         // Collega ciascuna colonna al rispettivo getter di Teacher
         lastNameColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getLastName()));
@@ -73,7 +76,7 @@ public class TeachersController implements TabController {
      */
     @Override
     public void onNew() {
-        TeacherDialogController dialog = TeacherDialogController.create(null);
+        TeacherDialogController dialog = TeacherDialogController.create(null, this.mainStage);
         if (dialog == null) {
             return;
         }
@@ -105,7 +108,7 @@ public class TeachersController implements TabController {
             return;
         }
 
-        TeacherDialogController dialog = TeacherDialogController.create(selected);
+        TeacherDialogController dialog = TeacherDialogController.create(selected, this.mainStage);
         if (dialog == null) {
             return;
         }

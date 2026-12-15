@@ -13,6 +13,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 /**
  * @file ClassroomsController.java
@@ -46,6 +47,7 @@ public class ClassroomsController implements TabController {
 
     private ServiceManager serviceManager; // riferimento al manager
     private Classroom selectedClassroom; // aula della riga cliccata (null se nessuna selezione)
+    private Stage mainStage;
 
     /**
      * @brief Inizializza il controller e carica le aule.
@@ -56,9 +58,10 @@ public class ClassroomsController implements TabController {
      * @param[in] serviceManager Istanza condivisa di ServiceManager.
      * @see refresh()
      */
-    public void init(ServiceManager serviceManager) {
+    public void init(ServiceManager serviceManager, Stage mainStage) {
         classroomsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         this.serviceManager = serviceManager;
+        this.mainStage = mainStage;
 
         // Collega ogni colonna della tabella al getter di Classroom
         // Converto id e capacity in stringhe per uniformare il formato
@@ -91,7 +94,7 @@ public class ClassroomsController implements TabController {
     @Override
     public void onNew() {
         // Finestra modale di inserimento
-        ClassroomDialogController dialog = ClassroomDialogController.create(null);
+        ClassroomDialogController dialog = ClassroomDialogController.create(null, this.mainStage);
         if(dialog == null) return; // Se FXML fallisce, interrompe l'operazione
 
         Classroom newClassroom = dialog.showDialog(); // Mostra la finestra e aspetta l'utente
@@ -121,7 +124,7 @@ public class ClassroomsController implements TabController {
             return;
         }
         // Apre il dialogo in modalità modifica passando l'aula selezionata
-        ClassroomDialogController dialog = ClassroomDialogController.create(selectedClassroom);
+        ClassroomDialogController dialog = ClassroomDialogController.create(selectedClassroom, this.mainStage);
         if (dialog == null) return;
 
         // Aspetta l'utente: se annulla, updatedClassroom è null

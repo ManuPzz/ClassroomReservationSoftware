@@ -13,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.stage.Stage;
 
 /**
  * @file ReservationsController.java
@@ -44,6 +45,7 @@ public class ReservationsController implements TabController {
     // Liste di supporto per associare gli indici dei ComboBox agli oggetti Classroom
     private List<Classroom> classroomsList;
     private List<Teacher> teachersList;
+    private Stage mainStage;
 
     /**
      * @brief Inizializza il controller e carica le prenotazioni.
@@ -54,9 +56,10 @@ public class ReservationsController implements TabController {
      * @param[in] serviceManager Istanza condivisa di ServiceManager.
      * @see refresh()
      */
-    public void init(ServiceManager serviceManager) {
+    public void init(ServiceManager serviceManager, Stage mainStage) {
         reservationsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         this.serviceManager = serviceManager;
+        this.mainStage = mainStage;
 
         // Collega ciascuna colonna ai dati della prenotazione tramite SimpleStringProperty
         dateColumn.setCellValueFactory(
@@ -107,7 +110,7 @@ public class ReservationsController implements TabController {
         List<Classroom> classrooms = serviceManager.getClassroomOperations().getClassrooms();
         List<Teacher> teachers = serviceManager.getTeacherOperations().getTeachers();
 
-        ReservationDialogController dialog = ReservationDialogController.create(classrooms, teachers);
+        ReservationDialogController dialog = ReservationDialogController.create(classrooms, teachers, mainStage);
         if (dialog == null) return;
 
         Reservation newReservation = dialog.showDialog(); 

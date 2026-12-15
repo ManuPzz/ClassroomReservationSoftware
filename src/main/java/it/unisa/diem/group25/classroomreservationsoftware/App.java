@@ -77,7 +77,7 @@ public class App extends Application {
         this.initStorage();
 
         this.mainController = fxmlLoader.getController();
-        this.mainController.init(this.serviceManager);
+        this.mainController.init(this.serviceManager, stage);
 
         stage.setTitle("Gestione Prenotazione Aule");
         stage.setScene(scene);

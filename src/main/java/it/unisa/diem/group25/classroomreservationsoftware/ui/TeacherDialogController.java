@@ -34,7 +34,7 @@ public class TeacherDialogController {
      * @param[in] teacherToEdit Docente da modificare, oppure null per un nuovo inserimento.
      * @return Istanza configurata di TeacherDialogController.
      */
-    public static TeacherDialogController create(Teacher teacherToEdit) {
+    public static TeacherDialogController create(Teacher teacherToEdit, Stage ownerStage) {
         try{
             FXMLLoader loader = new FXMLLoader(TeacherDialogController.class.getResource
                 ("teacherDialog.fxml"));
@@ -43,7 +43,9 @@ public class TeacherDialogController {
 
             Stage dialogStage = new Stage();
             dialogStage.initModality(Modality.APPLICATION_MODAL);
+            dialogStage.initOwner(ownerStage);
             dialogStage.setScene(new Scene(root));
+            dialogStage.setResizable(false);
             
             controller.stage = dialogStage;
             controller.editingTeacher = teacherToEdit;

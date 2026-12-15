@@ -52,7 +52,7 @@ public class ReservationDialogController {
      * @param[in] teachers   Elenco dei docenti selezionabili.
      * @return Istanza configurata di ReservationDialogController, oppure null se il caricamento fallisce.
      */
-    public static ReservationDialogController create(List<Classroom> classrooms, List<Teacher> teachers) {
+    public static ReservationDialogController create(List<Classroom> classrooms, List<Teacher> teachers, Stage ownerStage) {
         try {
             FXMLLoader loader = new FXMLLoader(
                 ReservationDialogController.class.getResource("reservationDialog.fxml")
@@ -63,7 +63,9 @@ public class ReservationDialogController {
             Stage dialogStage = new Stage();
             dialogStage.setTitle("Nuova Prenotazione");
             dialogStage.initModality(Modality.APPLICATION_MODAL);
+            dialogStage.initOwner(ownerStage);
             dialogStage.setScene(new Scene(root));
+            dialogStage.setResizable(false);
 
             controller.stage = dialogStage;
             controller.classrooms = classrooms;

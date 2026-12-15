@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.stage.Stage;
 
 /**
  * @file MainController.java
@@ -44,13 +45,13 @@ public class MainController {
      *
      * @param[in] serviceManager Istanza condivisa di ServiceManager.
      */
-    public void init(ServiceManager serviceManager) {
+    public void init(ServiceManager serviceManager, Stage mainStage) {
         this.serviceManager = serviceManager;
 
         // Passa il serviceManager ai controller delle tre schede
-        teachersContentController.init(serviceManager);
-        classroomsContentController.init(serviceManager);
-        reservationsContentController.init(serviceManager);
+        teachersContentController.init(serviceManager, mainStage);
+        classroomsContentController.init(serviceManager, mainStage);
+        reservationsContentController.init(serviceManager, mainStage);
 
         // Imposta la scheda docenti come scheda attiva
         activeTab = teachersContentController;
