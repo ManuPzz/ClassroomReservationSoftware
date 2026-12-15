@@ -60,6 +60,10 @@ public abstract class TextFileHandler<T> implements FileHandler<T> {
 
         try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             while ((line = reader.readLine()) != null) {
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+                
                 try {
                     items.add(parse(line));
                 } catch (IllegalArgumentException e) {
