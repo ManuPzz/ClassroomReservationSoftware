@@ -36,6 +36,7 @@ public class MainController {
 
     private ServiceManager serviceManager;
     private TabController activeTab;
+    private Stage stage;
 
     /**
      * @brief Inizializza la finestra principale e i controller delle tre schede.
@@ -47,6 +48,7 @@ public class MainController {
      */
     public void init(ServiceManager serviceManager, Stage mainStage) {
         this.serviceManager = serviceManager;
+        this.stage = mainStage;
 
         // Passa il serviceManager ai controller delle tre schede
         teachersContentController.init(serviceManager, mainStage);
@@ -125,7 +127,7 @@ public class MainController {
      */
     @FXML
     private void onCheckAvailability() {
-        AvailabilityDialogController dialog = AvailabilityDialogController.create(serviceManager);
+        AvailabilityDialogController dialog = AvailabilityDialogController.create(serviceManager, this.stage);
         if(dialog != null)
             dialog.showDialog();
     }

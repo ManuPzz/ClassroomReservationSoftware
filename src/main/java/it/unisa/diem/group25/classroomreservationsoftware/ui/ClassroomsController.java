@@ -102,11 +102,11 @@ public class ClassroomsController implements TabController {
             try{ 
                 serviceManager.getClassroomOperations().addClassroom(newClassroom); // chiede al manager di inserire la nuova aula
                 refresh();
-                DialogHelper.showInfo("Successo", "Aula inserita correttamente!");
+                DialogHelper.showInfo("Successo", "Aula inserita correttamente!", this.mainStage);
             } catch (ManagementException e){
-                DialogHelper.showError("Errore di inserimento", e.getMessage());
+                DialogHelper.showError("Errore di inserimento", e.getMessage(), this.mainStage);
             } catch (ArchiveException e){
-                DialogHelper.showError("Errore di salvataggio su", e.getMessage());
+                DialogHelper.showError("Errore di salvataggio su", e.getMessage(), this.mainStage);
             }
         }
     }
@@ -120,7 +120,7 @@ public class ClassroomsController implements TabController {
     @Override
     public void onEdit() {
         if(selectedClassroom == null){
-            DialogHelper.showError("Nessuna selezione", "Seleziona un'aula da modificare");
+            DialogHelper.showError("Nessuna selezione", "Seleziona un'aula da modificare", this.mainStage);
             return;
         }
         // Apre il dialogo in modalità modifica passando l'aula selezionata
@@ -132,12 +132,12 @@ public class ClassroomsController implements TabController {
         if(updatedClassroom != null){
             try{
                 serviceManager.getClassroomOperations().updateClassroom(updatedClassroom);
-                DialogHelper.showInfo("Successo", "Aula modificata correttamente!");
+                DialogHelper.showInfo("Successo", "Aula modificata correttamente!", this.mainStage);
                 refresh();
             } catch (ManagementException e) {
-                DialogHelper.showError("Errore modifica", e.getMessage());
+                DialogHelper.showError("Errore modifica", e.getMessage(), this.mainStage);
             } catch (ArchiveException e) {
-                DialogHelper.showError("Errore di salvataggio su file!", e.getMessage());
+                DialogHelper.showError("Errore di salvataggio su file!", e.getMessage(), this.mainStage);
             }
         }
     }
@@ -156,12 +156,12 @@ public class ClassroomsController implements TabController {
     public void onDelete() {
         // Verifica che sia stata selezionata un'aula da eliminare
         if(selectedClassroom == null){
-            DialogHelper.showError("Nessuna selezione", "Seleziona un'aula da eliminare");
+            DialogHelper.showError("Nessuna selezione", "Seleziona un'aula da eliminare", this.mainStage);
             return;
         }
         boolean firstConfirm = DialogHelper.showConfirm("Conferma Eliminazione",
             "Vuoi eliminare definitivamente l'aula " + selectedClassroom.getName()
-            + " (codice " + selectedClassroom.getId() + ")?");
+            + " (codice " + selectedClassroom.getId() + ")?", this.mainStage);
         if(!firstConfirm) return; 
 
         // Chiede al manager quante prenotazioni sono legate a quest'aula
@@ -170,7 +170,8 @@ public class ClassroomsController implements TabController {
             // Se ci sono prenotazioni, avvisa che verranno cancellate tutte (requisito BF 2.2)
             boolean secondConfirm = DialogHelper.showConfirm(
                 "Attenzione",
-                "All'aula sono associate " + count + " prenotazioni che verranno eliminate. Continuare?");
+                "All'aula sono associate " + count + " prenotazioni che verranno eliminate. Continuare?",
+                this.mainStage);
             if (!secondConfirm) {
                 return;
             }
@@ -179,12 +180,12 @@ public class ClassroomsController implements TabController {
         try {
             // Elimina l'aula (e evenutali prenotazioni associate) usando il manager
             serviceManager.getClassroomOperations().deleteClassroom(selectedClassroom.getId());
-            DialogHelper.showInfo("Successo", "Aula eliminata correttamente.");
+            DialogHelper.showInfo("Successo", "Aula eliminata correttamente.", this.mainStage);
             refresh();
         } catch (ManagementException e) {
-            DialogHelper.showError("Errore di eliminazione", e.getMessage());
+            DialogHelper.showError("Errore di eliminazione", e.getMessage(), this.mainStage);
         } catch (ArchiveException e){
-            DialogHelper.showError("Errore di salvataggio su file!", e.getMessage());
+            DialogHelper.showError("Errore di salvataggio su file!", e.getMessage(), this.mainStage);
         }
     }
     
@@ -203,10 +204,10 @@ public class ClassroomsController implements TabController {
 
             // se la ricerca è valida ma la lista è vuota, si avvisa l'utente
             if (result.isEmpty() && !searchField.getText().trim().isEmpty()){
-                DialogHelper.showInfo("Nessun risultato", "La ricerca non ha prodotto risultati");
+                DialogHelper.showInfo("Nessun risultato", "La ricerca non ha prodotto risultati", this.mainStage);
             }
         } catch (InvalidDataException e){
-            DialogHelper.showError("Filtro non valido", e.getMessage());
+            DialogHelper.showError("Filtro non valido", e.getMessage(), this.mainStage);
         }
     }
 

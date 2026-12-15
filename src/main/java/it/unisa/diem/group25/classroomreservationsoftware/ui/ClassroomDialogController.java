@@ -49,11 +49,13 @@ public class ClassroomDialogController {
             Parent root = loader.load();
             ClassroomDialogController controller = loader.getController();
 
+            Scene scene = new Scene(root);
             Stage dialogStage = new Stage();
             dialogStage.initModality(Modality.APPLICATION_MODAL);
             dialogStage.initOwner(ownerStage);
-            dialogStage.setScene(new Scene(root));
+            dialogStage.setScene(scene);
             dialogStage.setResizable(false);
+            ThemeSetter.themeScene(scene);
 
             controller.stage = dialogStage;
             controller.editingClassroom = classroomToEdit;
@@ -84,7 +86,7 @@ public class ClassroomDialogController {
 
             return controller;
         } catch (IOException e) {
-            DialogHelper.showError("Errore interfaccia", "Impossibile aprire la finestra aula.");
+            DialogHelper.showError("Errore interfaccia", "Impossibile aprire la finestra aula.", ownerStage);
             return null;
         }
     }
@@ -115,7 +117,7 @@ public class ClassroomDialogController {
 
         // Verifica che tutti i campi obbligatori siano compilati
         if (idText.isEmpty() || name.isEmpty() || building.isEmpty() || floorLabel == null || capacityText.isEmpty()) {
-            DialogHelper.showError("Dati mancanti", "Compila tutti i campi obbligatori.");
+            DialogHelper.showError("Dati mancanti", "Compila tutti i campi obbligatori.", this.stage);
             return;
         }
 
@@ -129,12 +131,12 @@ public class ClassroomDialogController {
             }
             capacity = Integer.parseInt(capacityText);
         } catch (NumberFormatException e) {
-            DialogHelper.showError("Formato non valido", "Codice aula e capienza devono essere numeri interi.");
+            DialogHelper.showError("Formato non valido", "Codice aula e capienza devono essere numeri interi.", this.stage);
             return;
         }
 
         if (id <= 0 || capacity <= 0) {
-            DialogHelper.showError("Valori non validi", "Codice aula e capienza devono essere maggiori di zero.");
+            DialogHelper.showError("Valori non validi", "Codice aula e capienza devono essere maggiori di zero.", this.stage);
             return;
         }
 

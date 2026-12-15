@@ -33,6 +33,7 @@ import it.unisa.diem.group25.classroomreservationsoftware.management.TeacherOper
 import it.unisa.diem.group25.classroomreservationsoftware.management.TeachersArchiveManager;
 import it.unisa.diem.group25.classroomreservationsoftware.ui.DialogHelper;
 import it.unisa.diem.group25.classroomreservationsoftware.ui.MainController;
+import it.unisa.diem.group25.classroomreservationsoftware.ui.ThemeSetter;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -49,6 +50,7 @@ public class App extends Application {
     private ServiceManager serviceManager;
     private BackupManager  backupManager;
     private MainController mainController;
+    private Stage stage;
 
     private static final String ARCHIVE_DIR_NAME       = "archives";           // directory contenente i file degli archivi
     private static final String BACKUP_DIR_NAME        = "backup";             // directory contenente i backup
@@ -58,6 +60,8 @@ public class App extends Application {
     private static final String MAINWIN_FXML_RESOURCE  = "ui/mainWindow.fxml"; // percorso del .fxml della main window
     private static final int    MAINWIN_DEFAULT_WIDTH  = 1000;                 // larghezza della finestra
     private static final int    MAINWIN_DEFAULT_HEIGHT = 700;                  // altezza della finestra
+    private static final int    MAINWIN_MIN_WIDTH      = 600;                  // larghezza minima della finestra
+    private static final int    MAINWIN_MIN_HEIGHT     = 300;                  // altezza minima della finestra
 
     /**
      * @brief Viene lanciata all'avvio dell'applicazione.
@@ -77,8 +81,14 @@ public class App extends Application {
         this.initStorage();
 
         this.mainController = fxmlLoader.getController();
+        this.stage = stage;
         this.mainController.init(this.serviceManager, stage);
 
+        ThemeSetter.themeScene(scene);
+        stage.setWidth(MAINWIN_DEFAULT_WIDTH);
+        stage.setHeight(MAINWIN_DEFAULT_HEIGHT);
+        stage.setMinWidth(MAINWIN_MIN_WIDTH);
+        stage.setMinHeight(MAINWIN_MIN_HEIGHT);
         stage.setTitle("Gestione Prenotazione Aule");
         stage.setScene(scene);
         stage.show();
@@ -98,7 +108,7 @@ public class App extends Application {
             try{
                 this.backupManager.createBackup();
             } catch (BackupException e ) {
-                DialogHelper.showError("Errore Backup", "Impossibile creare il backup alla chiusura: " + e.getMessage());
+                DialogHelper.showError("Errore Backup", "Impossibile creare il backup alla chiusura: " + e.getMessage(), this.stage);
             }
         }
     }
@@ -134,7 +144,7 @@ public class App extends Application {
             classroomsPath   = dirPath.resolve(CLASSROOMS_FILE_NAME);
             reservationsPath = dirPath.resolve(RESERVATIONS_FILE_NAME);
         } catch (IOException e) {
-            DialogHelper.showError("Errore Critico", "Impossibile creare le cartelle di archivio: " + e.getMessage());
+            DialogHelper.showError("Errore Critico", "Impossibile creare le cartelle di archivio: " + e.getMessage(), this.stage);
             System.exit(1);
             return;
         }
@@ -157,7 +167,7 @@ public class App extends Application {
             classroomsArchive = new ClassroomsArchive(archiveStorage);
             reservationsArchive = new ReservationsArchive(archiveStorage);
         } catch (ArchiveException e) {
-            DialogHelper.showError("Errore Critico", "Impossibile caricare gli archivi: " + e.getMessage());            
+            DialogHelper.showError("Errore Critico", "Impossibile caricare gli archivi: " + e.getMessage(), this.stage);            
             System.exit(1);
             return;
         }
@@ -186,15 +196,15 @@ public class App extends Application {
         }
         try {
             this.backupManager.restore();
-            DialogHelper.showInfo("Ripristino Archivio", "L'archivio principale era danneggiato ed è stato ripristinato dal backup.");
+            DialogHelper.showInfo("Ripristino Archivio", "L'archivio principale era danneggiato ed è stato ripristinato dal backup.", this.stage);
         } catch (BackupException e) {
             try {
                 Files.write(teachersPath, new byte[0]);
                 Files.write(classroomsPath, new byte[0]);
                 Files.write(reservationsPath, new byte[0]);
-                DialogHelper.showInfo("Archivio Inizializzato", "Nessun archivio o backup valido trovato: avviato con archivio vuoto.");
+                DialogHelper.showInfo("Archivio Inizializzato", "Nessun archivio o backup valido trovato: avviato con archivio vuoto.", this.stage);
             } catch (IOException ioEx) {
-                DialogHelper.showError("Errore Critico", "Impossibile creare i file di archivio.");
+                DialogHelper.showError("Errore Critico", "Impossibile creare i file di archivio.", this.stage);
                 System.exit(1);
             }
         }

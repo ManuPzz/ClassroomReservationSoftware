@@ -85,12 +85,12 @@ public class TeachersController implements TabController {
         if (newTeacher != null) {
             try {
                 serviceManager.getTeacherOperations().addTeacher(newTeacher);
-                DialogHelper.showInfo("Successo", "Docente inserito correttamente!");
+                DialogHelper.showInfo("Successo", "Docente inserito correttamente!", this.mainStage);
                 refresh();
             } catch (ManagementException e) {
-                DialogHelper.showError("Errore di inserimento", e.getMessage());
+                DialogHelper.showError("Errore di inserimento", e.getMessage(), this.mainStage);
             } catch (ArchiveException e) {
-                DialogHelper.showError("Errore di salvataggio su file!", e.getMessage());
+                DialogHelper.showError("Errore di salvataggio su file!", e.getMessage(), this.mainStage);
             }
         }
     }
@@ -104,7 +104,7 @@ public class TeachersController implements TabController {
     public void onEdit() {
         Teacher selected = teachersTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            DialogHelper.showError("Nessuna selezione", "Seleziona un docente da modificare.");
+            DialogHelper.showError("Nessuna selezione", "Seleziona un docente da modificare.", this.mainStage);
             return;
         }
 
@@ -117,10 +117,10 @@ public class TeachersController implements TabController {
         if (updatedTeacher != null) {
             try {
                 serviceManager.getTeacherOperations().updateTeacher(updatedTeacher);
-                DialogHelper.showInfo("Successo", "Docente modificato correttamente!");
+                DialogHelper.showInfo("Successo", "Docente modificato correttamente!", this.mainStage);
                 refresh();
             } catch (ManagementException | ArchiveException e) {
-                DialogHelper.showError("Errore modifica", e.getMessage());
+                DialogHelper.showError("Errore modifica", e.getMessage(), this.mainStage);
             }
         }
     }
@@ -140,15 +140,15 @@ public class TeachersController implements TabController {
     public void onDelete() {
         Teacher selected = teachersTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            DialogHelper.showError("Nessuna selezione", "Seleziona un docente da eliminare.");
+            DialogHelper.showError("Nessuna selezione", "Seleziona un docente da eliminare.", this.mainStage);
             return;
         }
 
         boolean firstConfirm = DialogHelper.showConfirm(
             "Conferma Eliminazione",
             "Vuoi eliminare definitivamente il docente "
-            + selected.getLastName() + " " + selected.getName() + "?"
-        );
+            + selected.getLastName() + " " + selected.getName() + "?", 
+            this.mainStage);
         if (!firstConfirm) {
             return;
         }
@@ -157,7 +157,8 @@ public class TeachersController implements TabController {
         if (count > 0) {
             boolean secondConfirm = DialogHelper.showConfirm(
                 "Attenzione",
-                "Al docente sono assegnate " + count + " prenotazioni che verranno eliminate. Continuare?"
+                "Al docente sono assegnate " + count + " prenotazioni che verranno eliminate. Continuare?",
+                this.mainStage
             );
             if (!secondConfirm) {
                 return;
@@ -166,12 +167,12 @@ public class TeachersController implements TabController {
 
         try {
             serviceManager.getTeacherOperations().deleteTeacher(selected.getMailAddr());
-            DialogHelper.showInfo("Successo", "Docente eliminato correttamente.");
+            DialogHelper.showInfo("Successo", "Docente eliminato correttamente.", this.mainStage);
             refresh();
         } catch (ManagementException e) {
-            DialogHelper.showError("Errore di eliminazione", e.getMessage());
+            DialogHelper.showError("Errore di eliminazione", e.getMessage(), this.mainStage);
         } catch (ArchiveException e) {
-            DialogHelper.showError("Errore di salvataggio su file!", e.getMessage());
+            DialogHelper.showError("Errore di salvataggio su file!", e.getMessage(), this.mainStage);
         }
     }
 
@@ -208,7 +209,7 @@ public class TeachersController implements TabController {
         teachersTable.setItems(FXCollections.observableArrayList(result));
 
         if (result.isEmpty() && !searchField.getText().trim().isEmpty()) {
-            DialogHelper.showInfo("Nessun Risultato", "La ricerca non ha prodotto risultati.");
+            DialogHelper.showInfo("Nessun Risultato", "La ricerca non ha prodotto risultati.", this.mainStage);
         }
     }
 
