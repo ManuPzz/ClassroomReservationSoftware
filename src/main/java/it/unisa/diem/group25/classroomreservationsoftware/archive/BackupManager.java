@@ -11,8 +11,11 @@
  */
 package it.unisa.diem.group25.classroomreservationsoftware.archive;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
-
+import java.nio.file.StandardCopyOption;
+import java.util.Objects;
 /**
  * @brief Gestore delle copie di backup dei file di dati.
  */
@@ -31,6 +34,8 @@ public class BackupManager {
      *
      */
     public BackupManager(Path dataFolder, Path backupFolder) {
+        this.dataFolder = Objects.requireNonNull(dataFolder,"Il path del folder non può essere null!");
+        this.backupFolder = Objects.requireNonNull(backupFolder,"Il path del folder non può essere null!");
     }
 
     /**
@@ -43,7 +48,18 @@ public class BackupManager {
      *
      */
     public void createBackup() throws BackupException {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        if(!verifyIntegrity()) throw new BackupException("Archivio principale non integro"); // Controlla che gli archivi non siano corrotti;
+        try {Files.createDirectories(backupFolder);
+            Files.copy(dataFolder.resolve("teachers.csv"), backupFolder.resolve("teachers.csv"), StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(dataFolder.resolve("classrooms.csv"), backupFolder.resolve("classrooms.csv"), StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(dataFolder.resolve("reservations.csv"), backupFolder.resolve("reservations.csv"), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new BackupException("Impossibile creare il backup", e);
+        }
+
+        if (!new BackupManager(backupFolder, backupFolder).verifyIntegrity()) {
+            throw new BackupException("La copia di backup non è integra");
+        }
     }
 
     /**
@@ -53,7 +69,18 @@ public class BackupManager {
      *
      */
     public boolean verifyIntegrity() {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        ArchiveStorage storage = new FileArchiveStorage(
+            new TeacherFileHandler(dataFolder.resolve("teachers.csv")),
+            new ClassroomFileHandler(dataFolder.resolve("classrooms.csv")),
+            new ReservationFileHandler(dataFolder.resolve("reservations.csv")));
+        try {
+            new TeachersArchive(storage);
+            new ClassroomsArchive(storage);
+            new ReservationsArchive(storage);
+            return true;
+        } catch (ArchiveException e) {
+            return false;
+        }
     }
 
     /**
@@ -67,6 +94,16 @@ public class BackupManager {
      *
      */
     public void restore() throws BackupException {
-        throw new UnsupportedOperationException("Non ancora implementato");
+        if (!new BackupManager(backupFolder, backupFolder).verifyIntegrity()) {
+            throw new BackupException("Backup non disponibile o non integro");
+        }
+        try {
+            Files.createDirectories(dataFolder);
+            Files.copy(backupFolder.resolve("teachers.csv"), dataFolder.resolve("teachers.csv"), StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(backupFolder.resolve("classrooms.csv"), dataFolder.resolve("classrooms.csv"), StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(backupFolder.resolve("reservations.csv"), dataFolder.resolve("reservations.csv"), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new BackupException("Impossibile ripristinare il backup", e);
+        }
     }
 }
