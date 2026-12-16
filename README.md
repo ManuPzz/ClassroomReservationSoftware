@@ -63,7 +63,7 @@ mvn clean javafx:run # avvia la UI
 ```
 
 ---
-## ## 📖 Doxygen 
+## 📖 Doxygen 
 Il codice è commentato tramite Doxygen. La documentazione si può generare usando il comando `doxygen` nella radice del progetto utilizzando il file di configurazione `Doxyfile` incluso.
 
 ---
