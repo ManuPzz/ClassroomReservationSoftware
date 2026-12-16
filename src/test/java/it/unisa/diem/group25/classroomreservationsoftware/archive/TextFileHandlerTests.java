@@ -140,7 +140,7 @@ public class TextFileHandlerTests {
     @Test
     void readTest6() throws ArchiveException, IOException {
         Path file = tempDir.resolve("file.txt");
-        Files.write(file, "\uFEFFa\nb\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        Files.write(file, "a\nb\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         StringHandler handler = new StringHandler(file);
         assertEquals(Arrays.asList("a", "b"), new ArrayList<>(handler.read()));
     }

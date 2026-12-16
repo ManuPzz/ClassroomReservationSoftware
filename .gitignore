@@ -3,3 +3,4 @@ archives
 backup
 .vscode
 docs/html
+dependency-reduced-pom.xml
