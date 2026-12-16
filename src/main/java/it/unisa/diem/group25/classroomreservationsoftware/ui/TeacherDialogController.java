@@ -111,6 +111,11 @@ public class TeacherDialogController {
             return;
         }
         
+        if (name.contains(";") || lastName.contains(";") || email.contains(";")) {
+           DialogHelper.showError("Carattere non valido", "I campi non possono contenere il carattere ';'.", this.stage);
+            return;
+        }
+
         result = new Teacher(name, lastName, email);
         stage.close();
     }

@@ -121,6 +121,11 @@ public class ClassroomDialogController {
             return;
         }
 
+        if (name.contains(";") || building.contains(";")) {
+           DialogHelper.showError("Carattere non valido", "Nome ed edificio non possono contenere il carattere ';'.", this.stage);
+           return;
+        }
+
         int id;
         int capacity;
         try {

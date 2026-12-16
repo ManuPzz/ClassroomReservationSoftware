@@ -152,6 +152,11 @@ public class ReservationDialogController {
             return;
         }
 
+        if (activityType.contains(";") || activityName.contains(";")) {
+            DialogHelper.showError("Carattere non valido", "Tipo e denominazione attività non possono contenere il carattere ';'.", this.stage);
+            return;
+        }
+
         // 2. Conversione e controllo degli orari (formato HH:mm)
         LocalTime startTime;
         LocalTime endTime;
