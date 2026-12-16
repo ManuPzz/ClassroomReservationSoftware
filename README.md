@@ -49,7 +49,7 @@ src/main/java/it/unisa/diem/group25/classroomreservationsoftware/
 
 | **Scheda Docenti**                  | **Scheda Prenotazioni**                 | **Scheda Aule**                       |
 | ----------------------------------- | --------------------------------------- | ------------------------------------- |
-| ![docs/screenshots/teachers.jpeg] |  ![docs/screenshots/reservations.jpeg] |    ![docs/screenshots/classrooms.jpeg] |
+| ![Docenti](docs/screenshots/teachers.jpeg) | ![Prenotazioni](docs/screenshots/reservations.jpeg) | ![Aule](docs/screenshots/classrooms.jpeg) |
 
 
 ---
